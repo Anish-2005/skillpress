@@ -1,0 +1,34 @@
+{
+  "category": "creative",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Create a 30s story from this 60s instrumental at 24fps.",
+      "checks": [
+        "720 frames",
+        "Motif changes meaning",
+        "Audio window documented"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "Use this 8s excerpt for a 20s synchronized film.",
+      "checks": [
+        "Flags shortfall",
+        "No invented music",
+        "Offers grounded timing"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Redraw this existing shot exactly.",
+      "checks": [
+        "Routes to footage workflow",
+        "No song analysis",
+        "No new narrative"
+      ]
+    }
+  ]
+}

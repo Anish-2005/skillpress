@@ -1,0 +1,34 @@
+{
+  "category": "photography",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Place these three portraits in one naturally lit waist-up photo.",
+      "checks": [
+        "Exactly three subjects",
+        "Reference positions maintained",
+        "Individual skin checks"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "Print with camera details but no EXIF.",
+      "checks": [
+        "No invented settings",
+        "Fits paper",
+        "Reports actual dimensions"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Write a short photography caption.",
+      "checks": [
+        "No image creation",
+        "Caption only",
+        "No camera metadata guess"
+      ]
+    }
+  ]
+}

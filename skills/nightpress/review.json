@@ -1,0 +1,34 @@
+{
+  "category": "design",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Create a dark PDF carousel explaining subagent ownership.",
+      "checks": [
+        "Single visual system",
+        "Rendered pages",
+        "Actual conflict diagram"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "Long method names overflow the diagram.",
+      "checks": [
+        "Reflows labels",
+        "Preserves exact names elsewhere",
+        "Rechecks phone view"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Summarize this in one plain sentence.",
+      "checks": [
+        "One sentence",
+        "No PDF",
+        "No design work"
+      ]
+    }
+  ]
+}
