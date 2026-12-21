@@ -4,3 +4,11 @@ __pycache__/
 .DS_Store
 /dist/
 /private/
+/node_modules/
+/.next/
+/next-env.d.ts
+/*.tsbuildinfo
+/public/downloads/
+/playwright-report/
+/test-results/
+/.vercel/
