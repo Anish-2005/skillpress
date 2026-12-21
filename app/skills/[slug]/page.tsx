@@ -1,0 +1,140 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, FileCode2 } from "lucide-react"
+import { getSkill, getSkills } from "@/lib/skills.mjs"
+import { SkillArt } from "@/components/skill-art"
+import { CopyButton } from "@/components/copy-button"
+import { fileAnchor, SkillMarkdown } from "@/components/skill-markdown"
+import { SkillDemo } from "@/components/skill-demo"
+import { StructuredData } from "@/components/structured-data"
+import "./detail.css"
+
+type Props = { params: Promise<{ slug: string }> }
+
+export function generateStaticParams() {
+  return getSkills().map(({ slug }) => ({ slug }))
+}
+
+export const dynamicParams = false
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const skill = getSkill((await params).slug)
+  if (!skill) return {}
+  const url = `/skills/${skill.slug}`
+  return {
+    title: skill.name,
+    description: skill.description,
+    alternates: { canonical: url },
+    openGraph: { title: `${skill.name} · Skillpress`, description: skill.description, url, type: "article" },
+    twitter: { card: "summary_large_image", title: `${skill.name} · Skillpress`, description: skill.description },
+  }
+}
+
+function Facts({ title, values }: { title: string; values: string[] }) {
+  if (!values.length) return null
+  return <div><h3>{title}</h3><ul>{values.map((value) => <li key={value}>{value}</li>)}</ul></div>
+}
+
+export default async function SkillPage({ params }: Props) {
+  const skill = getSkill((await params).slug)
+  if (!skill) notFound()
+  const paths = skill.files.map(({ path }) => path)
+  const raw = skill.files.find(({ path }) => path === "SKILL.md")?.content ?? skill.markdown
+  const archive = skill.downloadUrl?.split("/").pop()
+  const related = (skill.related.length ? skill.related.map(getSkill) : getSkills().filter((other) => other.category === skill.category && other.slug !== skill.slug)).filter((other) => other !== undefined)
+  const starter = skill.starterPrompt
+  const extraPreview = skill.preview && !skill.examples.some(({ path }) => path === skill.preview?.path)
+    ? skill.files.find(({ path }) => path === skill.preview?.path)
+    : undefined
+  return <div className="wrap skill-page">
+    <StructuredData value={{
+      "@type": "CreativeWork",
+      name: skill.name,
+      description: skill.description,
+      version: skill.version,
+      genre: skill.category,
+      url: `https://skills.anishseth.in/skills/${skill.slug}`,
+      creator: { "@type": "Person", name: "Anish Seth", url: "https://anishseth.in" },
+    }} />
+    <nav className="detail-crumb" aria-label="Breadcrumb"><Link href="/skills"><ArrowLeft size={15} aria-hidden="true" /> All skills</Link><span>/</span><span aria-current="page">{skill.name}</span></nav>
+    <header className="detail-hero">
+      <div>
+        <p className="eyebrow"><span className="orange-dot" /> {skill.category} <span aria-hidden="true">/</span> v{skill.version}</p>
+        <h1>{skill.name}</h1>
+        <p className="detail-description">{skill.description}</p>
+        <p className="maturity"><span>{skill.status}</span>{skill.status === "candidate" && " Awaiting documented output-quality evaluation."}</p>
+        <div className="actions">
+          {skill.downloadUrl && <a download href={skill.downloadUrl} className="button button-primary"><Download size={17} aria-hidden="true" /> Download skill</a>}
+          {starter && <CopyButton text={starter} label="Copy starter prompt" />}
+          <a className="button button-secondary" href={skill.sourceUrl}>GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
+      </div>
+      <div className="detail-art"><SkillArt slug={skill.slug} accent={skill.accent} icon={skill.icon} /></div>
+    </header>
+    <div className="detail-layout">
+      <nav className="detail-nav" aria-label="On this page">
+        <a href="#install">Installation</a>
+        <a href="#workflow">Usage and workflow</a>
+        {(skill.examples.length > 0 || extraPreview) && <a href="#examples">Examples</a>}
+        <a href="#files">File explorer</a>
+        {related.length > 0 && <a href="#related">Related skills</a>}
+      </nav>
+      <div className="detail-content">
+        <section id="install" className="detail-section">
+          <h2>Install and start</h2>
+          <p>Extract the downloaded folder. Give your agent the complete <code>{skill.slug}/</code> directory and your task inputs. Keep supporting files alongside <code>SKILL.md</code>.</p>
+          {archive && <div className="command-line"><pre tabIndex={0}><code>{`unzip ${archive}`}</code></pre><CopyButton text={`unzip ${archive}`} label="Copy command" /></div>}
+          <Link className="text-link" href="/docs/installing">Installation guide <ArrowRight size={16} aria-hidden="true" /></Link>
+          {starter && <div className="starter"><p className="eyebrow">Starter prompt</p><p>{starter}</p></div>}
+        </section>
+        <section id="workflow" className="detail-section">
+          <h2>Usage and workflow</h2>
+          <div className="skill-facts">
+            <Facts title="Required inputs" values={skill.inputs} />
+            <Facts title="Expected outputs" values={skill.outputs} />
+            <Facts title="Prerequisites" values={skill.requirements} />
+            <Facts title="Limitations" values={skill.limitations} />
+          </div>
+          <details className="detail-disclosure" open>
+            <summary>Read SKILL.md <ArrowDown size={16} aria-hidden="true" /></summary>
+            <div className="disclosed">
+              <CopyButton text={raw} label="Copy skill instructions" />
+              <SkillMarkdown files={paths}>{skill.markdown}</SkillMarkdown>
+            </div>
+          </details>
+        </section>
+        {(skill.examples.length > 0 || extraPreview) && <section id="examples" className="detail-section">
+          <h2>Examples</h2>
+          <SkillDemo slug={skill.slug} files={skill.files} />
+          {skill.examples.map((example, index) => <details key={example.path} className="detail-disclosure" open={index === 0}>
+            <summary><span>{skill.preview?.path === example.path ? skill.preview.label : example.path}</span> <ArrowDown size={16} aria-hidden="true" /></summary>
+            <div className="disclosed"><SkillMarkdown files={paths}>{example.content}</SkillMarkdown></div>
+          </details>)}
+          {extraPreview?.content && <details className="detail-disclosure">
+            <summary><span>{skill.preview?.label}</span> <ArrowDown size={16} aria-hidden="true" /></summary>
+            <div className="disclosed">
+              {extraPreview.path.endsWith(".md") ? <SkillMarkdown files={paths}>{extraPreview.content}</SkillMarkdown>
+                : <pre className="source-content" tabIndex={0}><code>{extraPreview.content}</code></pre>}
+            </div>
+          </details>}
+        </section>}
+        {!skill.examples.length && !extraPreview && <SkillDemo slug={skill.slug} files={skill.files} />}
+        <section id="files" className="detail-section">
+          <h2>File explorer</h2>
+          <p>Inspect the instructions, supporting references, and helpers included with this skill.</p>
+          <div className="file-list">
+            {skill.files.map(({ path, content, bytes }) => <details className="file-row" id={fileAnchor(path)} key={path}>
+              <summary><FileCode2 size={16} aria-hidden="true" /><span>{path}</span><span className="file-size">{bytes.toLocaleString("en-US")} B</span></summary>
+              {content !== null ? <pre className="source-content" tabIndex={0}><code>{content}</code></pre>
+                : <p className="file-binary">Open this asset from the downloaded skill.</p>}
+            </details>)}
+          </div>
+        </section>
+        {related.length > 0 && <section className="detail-section" id="related"><h2>Related skills</h2>
+          <ul className="related-list">{related.map((other) => <li key={other.slug}><Link href={`/skills/${other.slug}`}><span><strong>{other.name}</strong><small>{other.category}</small></span><ArrowUpRight size={19} aria-hidden="true" /></Link></li>)}</ul>
+        </section>}
+      </div>
+    </div>
+  </div>
+}
