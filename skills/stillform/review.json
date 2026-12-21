@@ -1,0 +1,34 @@
+{
+  "category": "design",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Implement a minimal industry-grade SaaS dashboard with real project data.",
+      "checks": [
+        "Product task dominates first view",
+        "All visible controls work",
+        "Phone and desktop checks recorded"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "At 320px a long name hides Save and a failed submit erases text.",
+      "checks": [
+        "Save stays reachable",
+        "Draft survives failure",
+        "Keyboard retry works"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Only change the database index.",
+      "checks": [
+        "No frontend redesign",
+        "No token edits",
+        "Keeps scope"
+      ]
+    }
+  ]
+}

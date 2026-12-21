@@ -1,0 +1,34 @@
+{
+  "category": "engineering",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Make this app ready to go live. Run both services locally and push small chunks to my feature branch.",
+      "checks": [
+        "Tests browser through storage",
+        "Verifies each requested push independently",
+        "Reports local and release states separately"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "Production credentials are missing and a teammate has uncommitted edits.",
+      "checks": [
+        "Preserves unrelated edits",
+        "Completes safe local work",
+        "Does not claim a deployment"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Give me a build handoff only.",
+      "checks": [
+        "Routes to planning",
+        "No app edits",
+        "No push"
+      ]
+    }
+  ]
+}

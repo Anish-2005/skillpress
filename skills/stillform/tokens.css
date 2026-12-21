@@ -1,0 +1,49 @@
+/* Optional starting point. Wrap the product in .sf and set data-theme="dark" on that element for dark mode. */
+.sf {
+  --sf-bg: #F7F8FA;
+  --sf-surface: #FFFFFF;
+  --sf-text: #172027;
+  --sf-muted: #505E69;
+  --sf-rule: #DDE2E7;
+  --sf-control: #727F8A;
+  --sf-accent: #1648BB;
+  --sf-on-accent: #FFFFFF;
+  --sf-focus: #144BB7;
+  --sf-error: #A12732;
+  --sf-success: #116445;
+  --sf-gap-1: .25rem;
+  --sf-gap-2: .5rem;
+  --sf-gap-3: .75rem;
+  --sf-gap-4: 1rem;
+  --sf-gap-5: 1.5rem;
+  --sf-gap-6: 2rem;
+  --sf-gutter: clamp(1rem, 4vw, 3.5rem);
+  --sf-radius: .5rem;
+  --sf-title: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
+  --sf-body: 1rem;
+  --sf-label: .875rem;
+  --sf-duration: 140ms;
+  background: var(--sf-bg);
+  color: var(--sf-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+.sf[data-theme="dark"] {
+  color-scheme: dark;
+  --sf-bg: #101419;
+  --sf-surface: #181E25;
+  --sf-text: #F2F5F7;
+  --sf-muted: #ADB9C5;
+  --sf-rule: #343D46;
+  --sf-control: #82909D;
+  --sf-accent: #9ABAFF;
+  --sf-on-accent: #0B2247;
+  --sf-focus: #A6C8FF;
+  --sf-error: #FF9DAB;
+  --sf-success: #79DBB1;
+}
+.sf :focus-visible { outline: 3px solid var(--sf-focus); outline-offset: 3px; }
+.sf .numeric { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .sf { --sf-duration: 0ms; }
+}
