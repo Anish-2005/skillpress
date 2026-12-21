@@ -7,7 +7,7 @@ import { discoverSkills, isPublicPath, readResource } from '../lib/skills.mjs';
 const localSignature = 0x04034b50;
 const centralSignature = 0x02014b50;
 const endSignature = 0x06054b50;
-const generatedName = /^(?:skillpress|[a-z0-9]+(?:-[a-z0-9]+)*-\d+\.\d+\.\d+)\.zip$/;
+const generatedName = /^(?:skillpress|skillpress-\d+\.\d+\.\d+-collection|[a-z0-9]+(?:-[a-z0-9]+)*-\d+\.\d+\.\d+)\.zip$/;
 const utf8Flag = 0x800;
 const deflate = 8;
 const dosDate = 0x21;
@@ -116,7 +116,8 @@ export function verifyZip(archive, expected) {
   requireValue(localOffset === centralStart && centralOffset === end, 'Unexpected ZIP data');
 }
 
-export function generateDownloads(root, output) {
+export function generateDownloads(root, output, version) {
+  requireValue(/^\d+\.\d+\.\d+$/.test(version), 'Invalid collection version');
   const skills = discoverSkills(root);
   const combined = new Map();
   const archives = new Map();
@@ -126,7 +127,7 @@ export function generateDownloads(root, output) {
     for (const [path, content] of files) combined.set(path, content);
     archives.set(`${skill.slug}-${skill.version}.zip`, files);
   }
-  archives.set('skillpress.zip', combined);
+  archives.set(`skillpress-${version}-collection.zip`, combined);
 
   mkdirSync(output, { recursive: true });
   requireValue(!lstatSync(output).isSymbolicLink(), 'Download output directory must not be a symlink');
@@ -150,6 +151,7 @@ export function generateDownloads(root, output) {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const archives = generateDownloads(resolve('skills'), resolve('public/downloads'));
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  const archives = generateDownloads(resolve('skills'), resolve('public/downloads'), version);
   console.log(`Generated and verified ${archives.length} skill archives.`);
 }

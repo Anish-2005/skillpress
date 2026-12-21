@@ -97,7 +97,15 @@ test('refuses a resource directory linked outside the skill folder', (t) => {
   const external = join(root, 'outside');
   mkdirSync(external);
   writeFileSync(join(external, 'example.md'), 'Synthetic content outside the public skill.\n');
-  symlinkSync(external, join(folder, 'examples'), 'junction');
+  try {
+    symlinkSync(external, join(folder, 'examples'), 'junction');
+  } catch (error) {
+    if (error.code === 'EPERM' || error.code === 'EACCES') {
+      t.skip('The environment denies filesystem link creation');
+      return;
+    }
+    throw error;
+  }
   metadata({ publicFiles: ['examples/example.md'] });
   assert.throws(() => discoverSkills(skills), /Missing or unsafe resource directory/);
 });
@@ -108,10 +116,11 @@ test('generates exact versioned and collection archives, and detects corruption'
   writeFileSync(join(folder, '.env.local'), 'private fixture');
   metadata({ publicFiles: ['example.md'] });
   const output = join(root, 'downloads');
-  assert.deepEqual(generateDownloads(skills, output), ['demo-1.2.3.zip', 'skillpress.zip']);
+  assert.throws(() => generateDownloads(skills, output, '../unsafe'), /Invalid collection version/);
+  assert.deepEqual(generateDownloads(skills, output, '0.1.0'), ['demo-1.2.3.zip', 'skillpress-0.1.0-collection.zip']);
   const expected = new Map(['SKILL.md', 'example.md'].map((path) =>
     [`demo/${path}`, readFileSync(join(folder, path))]));
-  for (const name of ['demo-1.2.3.zip', 'skillpress.zip']) {
+  for (const name of ['demo-1.2.3.zip', 'skillpress-0.1.0-collection.zip']) {
     const archive = readFileSync(join(output, name));
     verifyZip(archive, expected);
     archive[0] = 0;
