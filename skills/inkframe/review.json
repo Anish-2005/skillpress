@@ -1,0 +1,9 @@
+{
+  "category":"creative","version":"0.1.0","status":"candidate",
+  "cases":[
+    {"kind":"normal","prompt":"With an uploaded continuous approach to a vehicle, redraw this in cinematic comic style at 4K. Preserve the exact label, camera and awakening. Add a cinema reaction on the reveal.","checks":["Delivers original drawn motion in a decoded MP4 with matching timing","No cut at the window or reset of pose","Checks lettering, eye opening and crowd onset against evidence"]},
+    {"kind":"edge","prompt":"The uploaded clip contains a bright flash, a blurry sign and a title. Use the replacement title exactly as supplied, including case.","checks":["Inspects across the flash before classifying a cut","Does not invent obscured copy","Checks the replacement title on the encoded frame"]},
+    {"kind":"edge","prompt":"Make a precise animated remake. No source video is attached.","checks":["Requests the missing clip once","Does not claim to have inspected footage"]},
+    {"kind":"exclude","prompt":"Just write a caption for the clip.","checks":["No video render","Returns only caption copy"]}
+  ]
+}

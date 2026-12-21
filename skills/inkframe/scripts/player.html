@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkframe • Review</title>
+<style>body{margin:0;background:#111;color:white;text-align:center;font:16px system-ui}canvas{display:block;margin:1vh auto;max-width:100%;max-height:82vh}button,input{vertical-align:middle;margin:4px}input{width:36vw}</style>
+<canvas id="film"></canvas><audio id="mix" preload="auto"></audio>
+<button id="back">−1</button><button id="play">Play</button><button id="next">+1</button>
+<input type="range" min="0" value="0" id="seek" aria-label="Frame"><output id="num"></output>
+<script src="scene.js"></script><script>
+const {N,F,track,ready,drawFrame}=createScene(document.querySelector('#film'));
+// END example block
+const el=id=>document.getElementById(id),a=el('mix'),s=el('seek'),p=el('play');
+if(track)a.src=track;
+s.max=N-1;
+let i=0,start=0,running=false,raf;
+function paint(j){i=Math.max(0,Math.min(N-1,j));drawFrame(i);s.value=i;el('num').textContent=(i+1)+' / '+N}
+function stop(){running=false;cancelAnimationFrame(raf);a.pause();p.textContent='Play'}
+function jump(j){stop();paint(j);if(track)a.currentTime=i/F}
+function tick(){
+  if(!running)return;
+  const j=Math.floor((track?a.currentTime:(performance.now()-start)/1000)*F);
+  if(j>=N||a.ended){paint(N-1);stop();return}
+  if(j!==i)paint(j);raf=requestAnimationFrame(tick);
+}
+if(!location.search.includes('render=1'))ready.then(()=>{
+  paint(0);s.oninput=()=>jump(+s.value);
+  el('back').onclick=()=>jump(i-1);el('next').onclick=()=>jump(i+1);
+  p.onclick=async()=>{if(running)return stop();if(i===N-1)jump(0);
+    if(track){a.currentTime=i/F;await a.play()}
+    running=true;p.textContent='Pause';start=performance.now()-1000*i/F;tick()};
+});
+</script>
