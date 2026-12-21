@@ -1,0 +1,34 @@
+{
+  "intro": "Turn musical phrasing into original animation.",
+  "tags": [
+    "animation",
+    "music",
+    "audio"
+  ],
+  "accent": "#EEA97E",
+  "starterPrompt": "Use Pulsecut to make a 30-second original film from this instrumental. Follow the musical phrases, document the chosen interval and deliver the playable result.",
+  "requirements": [
+    "Python, NumPy and FFmpeg for cue analysis. A renderer is needed for the film."
+  ],
+  "inputs": [
+    "Music, timed lyrics or a specific excerpt. Include any requested interval or runtime."
+  ],
+  "outputs": [
+    "Playable film, measured runtime and selected song interval.",
+    "Frame ledger and cue suggestions for a planning request."
+  ],
+  "limitations": [
+    "Detected transients are suggestions. Listening confirms phrasing and lyric boundaries."
+  ],
+  "related": [
+    "inkframe"
+  ],
+  "preview": {
+    "path": "example.md",
+    "label": "Worked shot ledger and assembly recipe"
+  },
+  "publicFiles": [
+    "cues.py",
+    "example.md"
+  ]
+}

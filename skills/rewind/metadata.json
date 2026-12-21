@@ -1,0 +1,34 @@
+{
+  "intro": "Find the first divergence in an agent replay.",
+  "tags": [
+    "replay",
+    "debugging",
+    "fault-injection"
+  ],
+  "accent": "#8EC6CF",
+  "starterPrompt": "Use Rewind to compare replay from the beginning with replay from the checkpoint. Identify the first divergence and deliver a sanitized regression fixture.",
+  "requirements": [
+    "Python for the flat-patch example. A reducer and schema for nested domain events if needed."
+  ],
+  "inputs": [
+    "Redacted trace, event order, state patches, checkpoints and recorded provider results."
+  ],
+  "outputs": [
+    "Offline harness, sanitized reproducer, earliest divergence and a regression test."
+  ],
+  "limitations": [
+    "Live provider calls are out of scope. Missing fixtures stop the affected branch."
+  ],
+  "related": [
+    "writeguard",
+    "launchrail"
+  ],
+  "preview": {
+    "path": "example.md",
+    "label": "Synthetic checkpoint trace"
+  },
+  "publicFiles": [
+    "example.md",
+    "replay.py"
+  ]
+}

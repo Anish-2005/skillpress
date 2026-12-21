@@ -1,0 +1,36 @@
+{
+  "intro": "Refine working interfaces around their primary task.",
+  "tags": [
+    "frontend",
+    "accessibility",
+    "design-system"
+  ],
+  "accent": "#93C4AD",
+  "starterPrompt": "Use Stillform to refine this dashboard around its main task. Preserve working behavior and inspect keyboard, mobile and desktop flows.",
+  "requirements": [
+    "Access to the existing frontend and a browser. Python is used by the example contrast checker."
+  ],
+  "inputs": [
+    "Existing UI or repository, primary task and brand constraints."
+  ],
+  "outputs": [
+    "Implemented interface and runnable preview, with actual interaction and viewport checks."
+  ],
+  "limitations": [
+    "The contrast helper checks solid token pairs. Images, hover, focus and disabled states need separate inspection."
+  ],
+  "related": [
+    "launchrail",
+    "nightpress"
+  ],
+  "preview": {
+    "path": "example.md",
+    "label": "Dashboard refinement example"
+  },
+  "publicFiles": [
+    "contrast.py",
+    "example.md",
+    "review.md",
+    "tokens.css"
+  ]
+}

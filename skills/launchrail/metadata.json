@@ -1,0 +1,36 @@
+{
+  "intro": "Take a prototype through a tested release.",
+  "tags": [
+    "full-stack",
+    "testing",
+    "deployment"
+  ],
+  "accent": "#B5DC83",
+  "starterPrompt": "Use Launchrail to improve this app end to end. Run it locally, verify the main flow and commit checked changes in small increments.",
+  "requirements": [
+    "Access to the existing repository and its local runtime. Release actions require authorized access."
+  ],
+  "inputs": [
+    "Existing application, primary user journey and desired release path."
+  ],
+  "outputs": [
+    "Working implementation, local URL and reproducible checks.",
+    "Verified commit, push and release status when authorized."
+  ],
+  "limitations": [
+    "Local checks, push, preview and production verification are separate milestones."
+  ],
+  "related": [
+    "stillform",
+    "shipbrief"
+  ],
+  "preview": {
+    "path": "example.md",
+    "label": "Release rehearsal"
+  },
+  "publicFiles": [
+    "example.md",
+    "flow.md",
+    "local_probe.py"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "intro": "Create an implementation-ready product handoff.",
+  "tags": [
+    "prototyping",
+    "product-spec",
+    "architecture"
+  ],
+  "accent": "#C5BBE7",
+  "starterPrompt": "Use Shipbrief to package this product idea for a coding agent. Include a runnable prototype, recoverable error case and single-deployment architecture.",
+  "requirements": [
+    "A local browser for prototype checks and Python for the supplied file checker."
+  ],
+  "inputs": [
+    "Product idea, target user, core action, constraints and any existing repository."
+  ],
+  "outputs": [
+    "ZIP handoff with a runnable prototype, interaction specifications, fixtures and deployment summary."
+  ],
+  "limitations": [
+    "The checker validates the minimum expected files. Run the prototype to verify interactions."
+  ],
+  "related": [
+    "launchrail",
+    "stillform"
+  ],
+  "preview": {
+    "path": "blueprint.md",
+    "label": "Handoff file structure"
+  },
+  "publicFiles": [
+    "blueprint.md",
+    "example.md",
+    "verify.py"
+  ]
+}

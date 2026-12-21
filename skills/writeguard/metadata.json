@@ -1,0 +1,35 @@
+{
+  "intro": "Design approval that survives retries and lost receipts.",
+  "tags": [
+    "approvals",
+    "idempotency",
+    "recovery"
+  ],
+  "accent": "#CFBA72",
+  "starterPrompt": "Use Writeguard to design approval for this tool workflow. Cover duplicate callbacks, edited proposals, timeouts and lost success receipts using a fake provider.",
+  "requirements": [
+    "Python for the teaching model. Use synthetic providers for tests."
+  ],
+  "inputs": [
+    "Side effects, input contract, reviewer authority and provider failure modes."
+  ],
+  "outputs": [
+    "State transition table, contracts, failure matrix and executable fake-provider tests."
+  ],
+  "limitations": [
+    "The teaching model is sequential. Real concurrency and persistence require separate tests."
+  ],
+  "related": [
+    "rewind",
+    "launchrail"
+  ],
+  "preview": {
+    "path": "example.md",
+    "label": "Synthetic review case"
+  },
+  "publicFiles": [
+    "example.md",
+    "fixtures.json",
+    "model.py"
+  ]
+}

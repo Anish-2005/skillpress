@@ -1,0 +1,33 @@
+{
+  "intro": "Reference-led photographic composition.",
+  "tags": [
+    "portrait",
+    "photography",
+    "print"
+  ],
+  "accent": "#D9AA7A",
+  "starterPrompt": "Use Framebind to combine these supplied portraits in one waist-up photo. Preserve each person's features and complexion under shared natural light.",
+  "requirements": [
+    "Reference-aware image creation or editing tool."
+  ],
+  "inputs": [
+    "Source portraits or reference images, requested framing and permitted edits."
+  ],
+  "outputs": [
+    "Composed portrait or corrected photograph, dimensions and crop notes.",
+    "Separate clean and print versions when requested."
+  ],
+  "limitations": [
+    "Missing identity details remain unknown. Enlarging a canvas cannot recover source detail."
+  ],
+  "related": [
+    "inkframe"
+  ],
+  "preview": {
+    "path": "example.md",
+    "label": "Worked A4 print example"
+  },
+  "publicFiles": [
+    "example.md"
+  ]
+}

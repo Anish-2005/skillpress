@@ -1,0 +1,43 @@
+{
+  "intro": "Redraw footage as a cinematic motion comic.",
+  "tags": [
+    "animation",
+    "video",
+    "rendering"
+  ],
+  "accent": "#FF6528",
+  "featured": true,
+  "starterPrompt": "Use Inkframe on the attached clip. Rebuild it as a cinematic motion comic. Keep the camera movement, cuts, acting and audio. Deliver the MP4 and HTML review player.",
+  "requirements": [
+    "Original illustration and animation tools.",
+    "The reference renderer uses Node.js, @napi-rs/canvas and FFmpeg. The scanner uses Python and FFmpeg with ffprobe."
+  ],
+  "inputs": [
+    "Original footage, optional pose or costume references, and exact replacement text when needed."
+  ],
+  "outputs": [
+    "Playable MP4 and portable HTML review player with scrubbing and frame stepping.",
+    "Measured runtime details and material approximations."
+  ],
+  "limitations": [
+    "The supplied scene is a bouncing-ball renderer example.",
+    "A transcript cannot supply the source clip's frames."
+  ],
+  "related": [
+    "pulsecut",
+    "framebind"
+  ],
+  "preview": {
+    "path": "references/render.md",
+    "label": "Rendering guide"
+  },
+  "publicFiles": [
+    "example.md",
+    "references/direction.md",
+    "references/render.md",
+    "scripts/film.py",
+    "scripts/player.html",
+    "scripts/render.cjs",
+    "scripts/scene.js"
+  ]
+}

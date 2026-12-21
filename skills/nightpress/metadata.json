@@ -1,0 +1,34 @@
+{
+  "intro": "Build diagram-led engineering PDFs.",
+  "tags": [
+    "editorial",
+    "pdf",
+    "technical-diagrams"
+  ],
+  "accent": "#D1A8E0",
+  "starterPrompt": "Use Nightpress to turn these notes into a dark, diagram-led engineering carousel. Check the rendered pages at phone width.",
+  "requirements": [
+    "A PDF layout engine and available licensed fonts with glyph coverage."
+  ],
+  "inputs": [
+    "Technical notes, audience, and any brand or output constraints."
+  ],
+  "outputs": [
+    "A diagram-led PDF and a summary of what was rendered and inspected."
+  ],
+  "limitations": [
+    "When output rendering is unavailable, the source can be delivered with that limitation identified."
+  ],
+  "related": [
+    "stillform",
+    "shipbrief"
+  ],
+  "preview": {
+    "path": "example.md",
+    "label": "Five-page editorial scenario"
+  },
+  "publicFiles": [
+    "example.md",
+    "theme.json"
+  ]
+}
