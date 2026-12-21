@@ -1,0 +1,34 @@
+{
+  "category": "product",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Make a single-deploy handoff for a trace debugger.",
+      "checks": [
+        "One app boundary",
+        "Interactive fixture",
+        "Deliverable ZIP"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "Private history fails during loading.",
+      "checks": [
+        "No demo substitution",
+        "Visible retry",
+        "Selected ID survives"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Fix this typo only.",
+      "checks": [
+        "No handoff",
+        "No architecture changes",
+        "Minimal patch"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+ {"case":"revision changed","approved":"v1","requested":"v2","expect":"review_required","new_writes":0},
+ {"case":"approved subset","approved":["A"],"requested":["A","B"],"dispatch":["A"],"new_writes":1},
+ {"case":"timeout after send","lookup":"matching","expect":"reconciled","new_writes":0},
+ {"case":"no lookup support","lookup":"unsupported","expect":"hold","new_writes":0},
+ {"case":"two concurrent claims","eligible":2,"successful_claims":1,"new_writes":1},
+ {"case":"review revoked before dispatch","revoked":true,"expect":"blocked","new_writes":0}
+]

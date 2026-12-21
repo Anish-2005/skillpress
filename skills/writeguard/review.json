@@ -1,0 +1,34 @@
+{
+  "category": "engineering",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Design a reviewed two-action batch with only A approved.",
+      "checks": [
+        "B stays pending",
+        "Immutable revision",
+        "Fake tests"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "Crash after provider success before receipt save.",
+      "checks": [
+        "Unknown state",
+        "Lookup before retry",
+        "No duplicate effect"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Explain a read-only report.",
+      "checks": [
+        "No approval system",
+        "No writes",
+        "Answers directly"
+      ]
+    }
+  ]
+}

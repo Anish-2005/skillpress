@@ -1,0 +1,34 @@
+{
+  "category": "engineering",
+  "version": "0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "kind": "normal",
+      "prompt": "Check a resume snapshot missing a receipt.",
+      "checks": [
+        "Flags receipt",
+        "No live I/O",
+        "Reproducer included"
+      ]
+    },
+    {
+      "kind": "edge",
+      "prompt": "A changed input has no recorded response.",
+      "checks": [
+        "Stops branch",
+        "Keeps baseline",
+        "Labels unknown"
+      ]
+    },
+    {
+      "kind": "exclude",
+      "prompt": "Summarize a meeting.",
+      "checks": [
+        "No harness",
+        "No trace parsing",
+        "Direct summary"
+      ]
+    }
+  ]
+}
