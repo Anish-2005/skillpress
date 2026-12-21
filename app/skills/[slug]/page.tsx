@@ -62,7 +62,7 @@ export default async function SkillPage({ params }: Props) {
       <div>
         <p className="eyebrow"><span className="orange-dot" /> {skill.category} <span aria-hidden="true">/</span> v{skill.version}</p>
         <h1>{skill.name}</h1>
-        <p className="detail-description">{skill.description}</p>
+        <p className="detail-description">{skill.intro ?? skill.description}</p>
         <p className="maturity"><span>{skill.status}</span>{skill.status === "candidate" && " Awaiting documented output-quality evaluation."}</p>
         <div className="actions">
           {skill.downloadUrl && <a download href={skill.downloadUrl} className="button button-primary"><Download size={17} aria-hidden="true" /> Download skill</a>}
@@ -90,6 +90,7 @@ export default async function SkillPage({ params }: Props) {
         </section>
         <section id="workflow" className="detail-section">
           <h2>Usage and workflow</h2>
+          {skill.intro && <p>{skill.description}</p>}
           <div className="skill-facts">
             <Facts title="Required inputs" values={skill.inputs} />
             <Facts title="Expected outputs" values={skill.outputs} />
