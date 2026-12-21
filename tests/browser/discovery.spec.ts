@@ -32,15 +32,17 @@ test("search, category, empty state, clear and reload", async ({ page }) => {
 
 test("global search supports shortcuts, arrow navigation, Escape and focus restoration", async ({ page }) => {
   await page.goto("/");
-  await page.keyboard.press("Control+k");
+  const trigger = page.getByRole("button", { name: "Search", exact: true });
   const dialog = page.getByRole("dialog", { name: "Search the collection" });
   const input = dialog.getByRole("searchbox", { name: "Search skills" });
+  await trigger.click();
   await expect(input).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole("button", { name: "Search", exact: true })).toBeFocused();
+  await expect(trigger).toBeFocused();
 
   await page.keyboard.press("Control+k");
+  await expect(input).toBeFocused();
   await input.fill("Shipbrief");
   await page.keyboard.press("ArrowDown");
   await expect(dialog.getByRole("link", { name: /Shipbrief/i })).toBeFocused();
