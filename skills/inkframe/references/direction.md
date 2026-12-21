@@ -22,6 +22,6 @@ Use the actual footage to set the numbers. Track a close edge, middle subject an
 
 **Sound.** If enhanced audience response is requested, retain the original mix, add independent licensed crowd beds with staggered entrances and different stereo positions, then applause and a quiet room tail. Align the first response with the reveal, preserve the cue that triggers it and check on mono playback. Avoid duplicating an identical waveform with a tiny delay. Leave peak headroom and check the encoded file.
 
-## Regression scenario from the shared session
+## Review continuity
 
-The shared conversation reported 1,083 frames at 30 fps, portrait 2160 × 3840. The requested continuous approach passed from fog to lettering to glass to a reclined face. Eye opening occurred near 26 s and a one-line white-on-black title near 29 s. At that cadence the approximate anchors are frames 780 and 870. Only the source can confirm exact timing. A later request added cinema cheering. These values are a review example only. Do not transfer the timing, dialogue, characters or soundtrack into a new job.
+Mark frames where a foreground edge clears, lettering becomes readable, the subject begins an action and a title appears. Compare the frames on both sides of each anchor to detect a camera reset or pose jump. Use the source timeline to align any requested sound cue. [The worked example](../example.md) shows how to record a continuous shot in a ledger.

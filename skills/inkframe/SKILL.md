@@ -38,3 +38,5 @@ Compare source and draft side by side at matching timestamps. Check silhouettes 
 ## Deliverable
 
 Default to a playable MP4 and a portable HTML review player with scrubbing and single-frame stepping unless the user specifies otherwise. Prioritize the master. If exact Canvas parity is impractical, embed the finished MP4 in a labeled video player and disclose seek limitations. Include separate cover art or captions only when requested. Verify the files at the actual saved location. State measured resolution, frame count, frame rate, audio and material approximations briefly. If blocked, identify the missing input or render capability and provide the most useful completed work. Never report a plan, placeholder, preview upscale or failed encode as a finished master.
+
+Use [the worked example](example.md) to test the bundled renderer or practice recording timing and continuity in a shot ledger.
