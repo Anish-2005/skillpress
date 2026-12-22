@@ -95,10 +95,19 @@ test("theme selection carries across articles and reload", async ({ page }, info
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /^skillpress$/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /open inkframe, publication/i })).toBeVisible();
+  const root = page.locator("html");
+  const hero = page.locator(".press-hero");
+  const readSurfaces = () => hero.evaluate((element) => [
+    element, document.querySelector(".site-header")!, document.querySelector(".cover-deck")!,
+  ].map((surface) => getComputedStyle(surface).backgroundColor));
+  const lightSurfaces = await readSurfaces();
   const theme = page.getByRole("button", { name: "Dark theme", exact: true });
   await theme.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(root).toHaveAttribute("data-theme", "dark");
   await expect(theme).toHaveAttribute("aria-pressed", "true");
+  await expect(root).not.toHaveAttribute("data-theme-transition", /.+/);
+  const darkSurfaces = await readSurfaces();
+  expect(darkSurfaces.every((surface, index) => surface !== lightSurfaces[index])).toBe(true);
   if (process.env.SKILLPRESS_SCREENSHOTS) {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: info.outputPath("dark-home.png"), animations: "disabled" });
@@ -108,6 +117,21 @@ test("theme selection carries across articles and reload", async ({ page }, info
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await theme.click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("the theme switch skips animation when reduced motion is requested", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.evaluate(() => {
+    document.startViewTransition = () => {
+      document.documentElement.dataset.testTransitionStarted = "true";
+      throw new Error("Unexpected theme animation");
+    };
+  });
+  await page.getByRole("button", { name: "Dark theme", exact: true }).click();
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(root).not.toHaveAttribute("data-test-transition-started", "true");
 });
 
 test("the mobile cover picker brings a publication forward and opens it", async ({ page }) => {
