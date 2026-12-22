@@ -1,18 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <style>
-    .ink { stroke: #161613; }
-    .paper { fill: #f6f5f0; }
-    .corner { stroke: #b5331a; }
-    .node { fill: #b5331a; }
-    @media (prefers-color-scheme: dark) {
-      .ink { stroke: #f1ebe0; }
-      .paper { fill: #171715; }
-      .corner { stroke: #ff8969; }
-      .node { fill: #ff8969; }
-    }
-  </style>
-  <rect class="paper" width="64" height="64" rx="4"/>
-  <path class="corner" d="M3 13V3h10m38 0h10v10M3 51v10h10m38 0h10V51" stroke-width="2"/>
-  <path class="ink" d="M10 52.5 22.2 13.2 33.2 47.2C35 52.6 40.4 55.2 46.2 54.8C52.6 54.4 56.2 50.2 54.6 45.6C53 41.2 47.4 39.6 43 37.6C37.8 35.2 36.2 30.2 38.8 25.8C41.6 21.2 47.4 20.2 51.6 22.4" stroke-width="7.6" stroke-linecap="round" stroke-miterlimit="12"/>
-  <circle class="node" cx="55.6" cy="24.6" r="3.4"/>
+  <circle cx="32" cy="32" r="31" fill="#dff482"/>
+  <path d="M10 52.5 22.2 13.2 33.2 47.2C35 52.6 40.4 55.2 46.2 54.8C52.6 54.4 56.2 50.2 54.6 45.6C53 41.2 47.4 39.6 43 37.6C37.8 35.2 36.2 30.2 38.8 25.8C41.6 21.2 47.4 20.2 51.6 22.4" transform="translate(8 7) scale(.76)" stroke="#123330" stroke-width="7.8" stroke-linecap="round" stroke-miterlimit="12"/>
+  <circle cx="50.25" cy="25.7" r="2.6" fill="#227566"/>
 </svg>
