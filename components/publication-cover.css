@@ -80,7 +80,7 @@
   position: absolute;
   z-index: 1;
   inset: var(--cover-name-top) 4% auto var(--cover-left);
-  font-family: var(--display, Archivo, Arial, sans-serif);
+  font-family: var(--font-archivo, Archivo, Arial, sans-serif);
   font-size: var(--cover-title);
   font-weight: 900;
   line-height: .95;

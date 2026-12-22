@@ -20,6 +20,12 @@ const archivo = localFont({
   variable: "--font-archivo",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 })
+const instrument = localFont({
+  src: "./fonts/instrument-serif-latin.woff2",
+  display: "swap",
+  weight: "400",
+  variable: "--font-instrument",
+})
 
 const repo = "https://github.com/Anish-2005/skillpress"
 const description = "An independent digital press for reusable AI agent skills, edited by Anish Seth."
@@ -37,7 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const skills = getSkills().map(toCatalogSkill)
   return (
-    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${instrument.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: bootTheme }} /></head>
       <body id="top">
         <a className="skip-link" href="#main">Skip to content</a>
@@ -57,15 +63,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="site-footer">
           <div className="wrap footer-inner">
             <div className="footer-margin">
-              <p className="eyebrow"><PressMark /> An independent digital press</p>
+              <div className="footer-identity"><PressMark /><div><p className="footer-name">Skillpress</p><p>Independent workflows by Anish Seth</p></div></div>
               <a className="footer-top" href="#top">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
             </div>
-            <svg className="footer-imprint" aria-hidden="true" viewBox="0 0 1200 148">
-              <text x="0" y="124" textLength="1148" lengthAdjust="spacingAndGlyphs">SKILLPRESS</text>
-              <circle cx="1182" cy="112" r="12" />
-            </svg>
             <div className="footer-colophon">
-              <p>Designed and built by Anish Seth.</p>
+              <Link href="/docs/contributing">Contribute a skill <ArrowUpRight size={13} aria-hidden="true" /></Link>
               <nav aria-label="Creator links">
                 <a href="https://www.anishseth.in">Engineering <ArrowUpRight size={13} aria-hidden="true" /></a>
                 <a href="https://photos.anishseth.in">Photography <ArrowUpRight size={13} aria-hidden="true" /></a>
