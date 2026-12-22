@@ -6,8 +6,8 @@ export const contentType = "image/png";
 
 export default function Image() {
   return makeSocialImage({
-    label: "By Anish Seth",
-    title: "Skills built through practice.",
-    summary: "Crafted workflows. Exceptional outputs.",
+    label: "Independent digital press",
+    title: "Skillpress",
+    summary: "The things I taught my agents to do.",
   });
 }
