@@ -36,14 +36,25 @@
 .cover-deck[data-publication=shipbrief] { --specimen: #c4ded7; --specimen-ink: #21544f; }
 .cover-deck[data-publication=rewind] { --specimen: #ddd5eb; --specimen-ink: #4f4360; }
 .cover-deck-picker { padding: 19px 10px; align-self: start; }
-.cover-deck-picker > p { margin: 2px 8px 12px; color: var(--archive-muted); font-size: 10px; }
-.cover-deck-picker button {
+.deck-picker-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin: -8px 0 5px 8px; }
+.deck-picker-header p { color: var(--archive-muted); font-size: 10px; }
+.deck-playback { display: grid; place-items: center; width: 44px; height: 44px; flex: none; color: var(--archive-muted); border-radius: 7px; }
+.deck-playback:hover { color: var(--archive-highlight); background: #2b5350; }
+.cover-deck-picker .deck-issue {
+  position: relative;
   display: flex; align-items: center; gap: 9px; text-align: start; width: 100%; min-height: 46px;
   color: var(--archive-muted); padding: 7px 8px; border-radius: 7px; font-size: 13px;
   transition: color 160ms var(--ease), background-color 160ms var(--ease);
 }
-.cover-deck-picker button:hover { background: #2b5350; color: var(--archive-ink); }
-.cover-deck-picker button[aria-pressed=true] { color: var(--archive-highlight); background: #31534b; }
+.cover-deck-picker .deck-issue:hover { background: #2b5350; color: var(--archive-ink); }
+.cover-deck-picker .deck-issue[aria-pressed=true] { color: var(--archive-highlight); background: #31534b; }
+.deck-issue[aria-pressed=true]::after {
+  content: ""; position: absolute; inset: auto 8px 3px; height: 2px;
+  border-radius: 2px; background: var(--archive-highlight); transform: scaleX(0); transform-origin: left;
+}
+[data-rotating=true] .deck-issue[aria-pressed=true]::after { animation: issue-progress var(--issue-duration) linear forwards; }
+@keyframes issue-progress { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .deck-playback { display: none; } }
 .deck-reference { font: 10px var(--mono); }
 .cover-deck-stage {
   position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden;
@@ -84,8 +95,8 @@
   .press-masthead { font-size: clamp(64px, 14vw, 118px); }
   .cover-deck { grid-template-columns: minmax(0,1.35fr) minmax(140px,1fr); }
   .cover-deck-picker { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: center; grid-column: 1/-1; padding: 5px; gap: 3px; }
-  .cover-deck-picker > p { display: none; }
-  .cover-deck-picker button { justify-content: center; gap: 5px; min-height: 44px; padding-inline: 2px; font-size: 11px; }
+  .deck-picker-header { grid-column: 1/-1; margin: 0 0 0 8px; }
+  .cover-deck-picker .deck-issue { justify-content: center; gap: 5px; min-height: 44px; padding-inline: 2px; font-size: 11px; }
   .cover-deck-stage { border-bottom-left-radius: 16px; min-height: 250px; }
   .deck-folio { bottom: -7%; }
   .home-install { grid-template-columns: minmax(0,1fr); }
