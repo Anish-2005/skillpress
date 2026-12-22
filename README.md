@@ -4,7 +4,7 @@
 
 Skillpress is Anish Seth's collection of portable AI agent skills, drawn from hands-on engineering and creative work. Each skill packages a decision process, usage instructions, and the resources needed to carry out the workflow.
 
-[Browse the source catalog](CATALOG.md) · [Evaluation guide](docs/PLAN.md) · [Deployment guide](DEPLOYMENT.md) · [Anish Seth](https://anishseth.in)
+[Live site](https://skillpress-umber.vercel.app/) · [Browse the source catalog](CATALOG.md) · [Evaluation guide](docs/PLAN.md) · [Deployment guide](DEPLOYMENT.md) · [Anish Seth](https://anishseth.in)
 
 ## Start with a skill
 
