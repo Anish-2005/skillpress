@@ -1,20 +1,32 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import localFont from "next/font/local"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { getSkills } from "@/lib/skills.mjs"
 import { toCatalogSkill } from "@/components/catalog-data"
 import { SiteSearch } from "@/components/search"
 import { PressMark } from "@/components/press-mark"
 import { MobileNav } from "@/components/mobile-nav"
+import { PressLinks } from "@/components/press-links"
+import { ThemeSwitch } from "@/components/theme-switch"
 import "./globals.css"
 
+const archivo = localFont({
+  src: "./fonts/archivo-variable-subset.woff2",
+  display: "swap",
+  weight: "100 900",
+  variable: "--font-archivo",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+})
+
 const repo = "https://github.com/Anish-2005/skillpress"
-const description = "Anish Seth’s collection of reusable AI agent skills for creative production, product design, and engineering."
+const description = "An independent digital press for reusable AI agent skills, edited by Anish Seth."
+const bootTheme = "try{if(localStorage.getItem('skillpress-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}"
 export const metadata: Metadata = {
   metadataBase: new URL("https://skills.anishseth.in"),
-  title: { default: "Skillpress — AI skills, built through practice", template: "%s · Skillpress" },
+  title: { default: "Skillpress — An independent digital press", template: "%s · Skillpress" },
   description,
   applicationName: "Skillpress",
   authors: [{ name: "Anish Seth", url: "https://anishseth.in" }],
@@ -22,43 +34,45 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", description },
 }
 
-function PrimaryLinks() {
-  return <>
-    <Link href="/skills">Skills</Link>
-    <Link href="/docs">Documentation</Link>
-    <Link href="/about">About</Link>
-    <a href={repo}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
-  </>
-}
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const skills = getSkills().map(toCatalogSkill)
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: bootTheme }} /></head>
+      <body id="top">
         <a className="skip-link" href="#main">Skip to content</a>
         <header className="site-header">
           <div className="wrap header-inner">
-            <Link className="wordmark" href="/" aria-label="Skillpress home"><PressMark />Skillpress<span>.</span></Link>
-            <nav className="desktop-nav" aria-label="Main"><PrimaryLinks /></nav>
+            <Link className="wordmark" href="/" aria-label="Skillpress home"><PressMark /><span>Skillpress</span></Link>
+            <nav className="desktop-nav" aria-label="Main"><PressLinks /></nav>
             <div className="header-actions">
               <SiteSearch skills={skills} />
-              <MobileNav><PrimaryLinks /></MobileNav>
+              <ThemeSwitch />
+              <a className="header-git" href={repo}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
+              <MobileNav><PressLinks /><a href={repo}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a></MobileNav>
             </div>
           </div>
         </header>
         <main id="main" tabIndex={-1}>{children}</main>
         <footer className="site-footer">
           <div className="wrap footer-inner">
-            <div>
-              <Link className="wordmark" href="/" aria-label="Skillpress home"><PressMark />Skillpress<span>.</span></Link>
-              <p>Crafted and maintained by <a href="https://anishseth.in">Anish Seth</a>.</p>
+            <div className="footer-margin">
+              <p className="eyebrow"><PressMark /> An independent digital press</p>
+              <a className="footer-top" href="#top">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
             </div>
-            <nav aria-label="Footer">
-              <Link href="/changelog">Changelog</Link>
-              <Link href="/docs/contributing">Contributing</Link>
-              <a href={repo}>Source <ArrowUpRight size={13} aria-hidden="true" /></a>
-            </nav>
+            <svg className="footer-imprint" aria-hidden="true" viewBox="0 0 1200 148">
+              <text x="0" y="124" textLength="1148" lengthAdjust="spacingAndGlyphs">SKILLPRESS</text>
+              <circle cx="1182" cy="112" r="12" />
+            </svg>
+            <div className="footer-colophon">
+              <p>Designed and built by Anish Seth.</p>
+              <nav aria-label="Creator links">
+                <a href="https://www.anishseth.in">Engineering <ArrowUpRight size={13} aria-hidden="true" /></a>
+                <a href="https://photos.anishseth.in">Photography <ArrowUpRight size={13} aria-hidden="true" /></a>
+                <a href={repo}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
+                <a href="https://www.linkedin.com/in/anishseth">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a>
+              </nav>
+            </div>
           </div>
         </footer>
       </body>
