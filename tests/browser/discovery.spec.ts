@@ -30,7 +30,7 @@ test("search, category, empty state, clear and reload", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Inkframe", exact: true })).toHaveCount(0);
 });
 
-test("global search supports shortcuts, arrow navigation, Escape and focus restoration", async ({ page }) => {
+test("global search supports shortcuts, arrow navigation, Escape and focus restoration", async ({ page }, info) => {
   await page.goto("/");
   const trigger = page.getByRole("button", { name: "Search", exact: true });
   const dialog = page.getByRole("dialog", { name: "Search the collection" });
@@ -44,6 +44,9 @@ test("global search supports shortcuts, arrow navigation, Escape and focus resto
   await page.keyboard.press("Control+k");
   await expect(input).toBeFocused();
   await input.fill("Shipbrief");
+  if (process.env.SKILLPRESS_SCREENSHOTS) {
+    await page.screenshot({ path: info.outputPath("search.png"), animations: "disabled" });
+  }
   await page.keyboard.press("ArrowDown");
   await expect(dialog.getByRole("link", { name: /Shipbrief/i })).toBeFocused();
   await page.keyboard.press("Enter");
@@ -51,16 +54,71 @@ test("global search supports shortcuts, arrow navigation, Escape and focus resto
   await expect(page.getByRole("heading", { level: 1, name: "Shipbrief", exact: true })).toBeVisible();
 });
 
-test("mobile menu reaches the catalog", async ({ page }) => {
+test("mobile menu reaches the catalog", async ({ page }, info) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.getByLabel("Menu", { exact: true }).click();
   const mobile = page.getByRole("navigation", { name: "Mobile", exact: true });
   await expect(mobile).toBeVisible();
-  await mobile.getByRole("link", { name: "Skills", exact: true }).click();
+  if (process.env.SKILLPRESS_SCREENSHOTS) {
+    await page.screenshot({ path: info.outputPath("mobile-navigation.png"), animations: "disabled" });
+  }
+  await mobile.getByRole("link", { name: "Collection", exact: true }).click();
   await expect(page).toHaveURL(/\/skills$/);
   await expect(page.getByRole("heading", { level: 1, name: "Skills", exact: true })).toBeVisible();
   await expect(mobile).toBeHidden();
+});
+
+test("publication view persists and neighboring issues remain navigable", async ({ page }, info) => {
+  await page.goto("/skills");
+  const gallery = page.getByRole("button", { name: "Gallery", exact: true });
+  const index = page.getByRole("button", { name: "Index", exact: true });
+  await expect(gallery).toHaveAttribute("aria-pressed", "true");
+  await index.click();
+  await expect(page.locator('[data-view="index"]')).toBeVisible();
+  await expect(page).toHaveURL(/view=index/);
+  if (process.env.SKILLPRESS_SCREENSHOTS) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: info.outputPath("publication-index.png"), animations: "disabled", fullPage: true });
+  }
+  await page.goto("/skills");
+  await expect(index).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("link", { name: "Inkframe", exact: true }).click();
+  const neighbors = page.getByRole("navigation", { name: "Neighboring publications" });
+  await neighbors.getByRole("link", { name: /next publication pulsecut/i }).click();
+  await expect(page).toHaveURL(/\/skills\/pulsecut$/);
+  await neighbors.getByRole("link", { name: /previous publication inkframe/i }).click();
+  await expect(page).toHaveURL(/\/skills\/inkframe$/);
+});
+
+test("theme selection carries across articles and reload", async ({ page }, info) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: /^skillpress$/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /open inkframe, publication/i })).toBeVisible();
+  const theme = page.getByRole("button", { name: "Dark theme", exact: true });
+  await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(theme).toHaveAttribute("aria-pressed", "true");
+  if (process.env.SKILLPRESS_SCREENSHOTS) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: info.outputPath("dark-home.png"), animations: "disabled" });
+  }
+  await page.goto("/docs");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("the mobile cover picker brings a publication forward and opens it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const picker = page.getByRole("group", { name: "Select a publication" });
+  const pulsecut = picker.getByRole("button", { name: "Pulsecut" });
+  await pulsecut.click();
+  await expect(pulsecut).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("link", { name: /Read publication.*Pulsecut/ }).click();
+  await expect(page).toHaveURL(/\/skills\/pulsecut$/);
 });
 
 test("skill detail supports copying and downloads a versioned ZIP", async ({ page, context }) => {

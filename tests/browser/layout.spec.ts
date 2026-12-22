@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const widths = [320, 375, 390, 768, 1024, 1280, 1440, 1920];
+const widths = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
 const routes = [
   { label: "home", path: "/" },
   { label: "catalog", path: "/skills" },
@@ -32,7 +32,16 @@ for (const width of widths) {
           await expect(player.contentFrame().locator("#num")).toHaveText("1 / 24");
         }
         await page.screenshot({ path: info.outputPath(`${label}-${width}.png`), animations: "disabled", fullPage: width >= 768 });
+        if (label === "home" && width === 1440) {
+          await page.screenshot({ path: info.outputPath("home-first-viewport.png"), animations: "disabled" });
+          await page.locator("footer").screenshot({ path: info.outputPath("footer.png"), animations: "disabled" });
+        }
       }
+    }
+    if (process.env.SKILLPRESS_SCREENSHOTS && (width === 390 || width === 1440)) {
+      await page.goto("/docs");
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: info.outputPath(`documentation-${width}.png`), animations: "disabled" });
     }
   });
 }
@@ -41,6 +50,15 @@ test("landing, catalog and detail have no serious WCAG violations", async ({ pag
   await page.setViewportSize({ width: 1440, height: 1000 });
   for (const { path } of routes) {
     await page.goto(path);
+    await verifyNoMajorViolations(page);
+  }
+});
+
+test("dark paper theme has no serious WCAG violations", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("skillpress-theme", "dark"));
+  for (const { path } of routes) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await verifyNoMajorViolations(page);
   }
 });
