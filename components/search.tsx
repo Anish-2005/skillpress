@@ -4,6 +4,7 @@ import { ArrowUpRight, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { matchingSkills, type CatalogSkill } from "./catalog-data";
+import { comparePublications, publicationNumber } from "@/lib/publications";
 import "./catalog.css";
 
 export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
@@ -18,6 +19,7 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
     (a, b) => Number(b.slug.startsWith(needle)) - Number(a.slug.startsWith(needle)),
   );
   const visible = results.slice(0, 7);
+  const issues = new Map([...skills].sort(comparePublications).map((skill, index) => [skill.slug, publicationNumber(skill.slug, index + 1)]));
 
   function openSearch() {
     if (!dialog.current?.open) {
@@ -84,6 +86,7 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
               {visible.map((skill) => (
                 <li key={skill.slug}>
                   <Link href={`/skills/${skill.slug}`} onClick={closeSearch}>
+                    <span className="site-search-result-issue" aria-hidden="true">{String(issues.get(skill.slug)).padStart(2, "0")}</span>
                     <span><strong>{skill.name}</strong><small>{skill.category}</small></span>
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
