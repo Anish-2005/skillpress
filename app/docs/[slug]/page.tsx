@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { guideContent, guides } from "../content";
+import { DocumentMasthead } from "../masthead";
 import "../docs.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,17 +30,22 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <div className="wrap docs-layout">
-      <header className="page-intro">
-        <Link className="eyebrow docs-back" href="/docs">← Documentation</Link>
-        <h1>{guide.title}</h1>
-        <p>{guide.description}</p>
-      </header>
-      <article className="prose docs-prose">{guideContent[guide.slug]}</article>
-      <nav className="docs-more" aria-label="Other guides">
-        {guides.filter((item) => item.slug !== slug).map((item) => (
-          <Link key={item.slug} href={`/docs/${item.slug}`}>{item.title} <span aria-hidden="true">↗</span></Link>
-        ))}
-      </nav>
+      <DocumentMasthead
+        marker={<Link href="/docs"><ArrowLeft size={15} aria-hidden="true" /> Documentation</Link>}
+        title={guide.title}
+        description={guide.description}
+      />
+      <div className="document-columns">
+        <article className="prose docs-prose">{guideContent[guide.slug]}</article>
+        <nav className="document-rail" aria-label="Documentation guides">
+          {guides.map((item, index) => (
+            <Link key={item.slug} href={`/docs/${item.slug}`} aria-current={item.slug === slug ? "page" : undefined}>
+              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span> {item.title}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }

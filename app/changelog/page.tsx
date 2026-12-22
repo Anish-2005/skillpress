@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { releases } from "./releases";
+import { DocumentMasthead } from "../docs/masthead";
 import "../docs/docs.css";
 import "./changelog.css";
 
@@ -13,11 +15,7 @@ export const metadata: Metadata = {
 export default function ChangelogPage() {
   return (
     <div className="wrap docs-layout">
-      <header className="page-intro">
-        <p className="eyebrow">Changelog</p>
-        <h1>Collection updates</h1>
-        <p>New skills and changes to the collection, drawn from repository history.</p>
-      </header>
+      <DocumentMasthead marker="Publication record" title="Changelog" description="New skills and changes to the collection, drawn from repository history." />
       <ol className="release-history">
         {releases.map((release) => (
           <li key={release.commit}>
@@ -25,7 +23,9 @@ export default function ChangelogPage() {
               <time dateTime={release.date}>
                 {new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(release.date))}
               </time>
-              <code>{release.commit}</code>
+              <a href={`https://github.com/Anish-2005/skillpress/commit/${release.commit}`} aria-label={`View commit ${release.commit} on GitHub`}>
+                <code>{release.commit}</code><ArrowUpRight size={13} aria-hidden="true" />
+              </a>
             </div>
             <div>
               <h2>{release.title}</h2>
