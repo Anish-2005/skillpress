@@ -16,12 +16,9 @@ export default function SkillsPage() {
   return (
     <section className="wrap catalog-page" aria-labelledby="catalog-page-title">
       <header className="catalog-page-header">
-        <div>
-          <p className="eyebrow">Skillpress / The collection</p>
-          <h1 id="catalog-page-title">Skills</h1>
-        </div>
+        <h1 id="catalog-page-title">Skills</h1>
         <div className="catalog-page-aside">
-          <p>Browse the publications, inspect the source, and take a workflow back to your own projects.</p>
+          <p>A collection of reusable workflows for creative and technical work.</p>
           {skills.some((skill) => skill.downloadUrl) && (
             <a className="text-link" href={collectionDownload} download>
               Download collection <ArrowDownToLine size={15} aria-hidden="true" />
