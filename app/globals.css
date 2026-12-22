@@ -17,8 +17,8 @@
   --ink-button: #144341;
   --ink-button-text: #f4fbf1;
   --mono: var(--font-geist-mono), monospace;
-  --sans: var(--font-geist-sans), system-ui, sans-serif;
-  --display: var(--font-geist-sans), system-ui, sans-serif;
+  --sans: var(--font-archivo), "Segoe UI", sans-serif;
+  --display: var(--font-archivo), "Segoe UI", sans-serif;
   --editorial: var(--font-instrument), Georgia, serif;
   --ease: cubic-bezier(.2,.7,.25,1);
 }
@@ -42,7 +42,18 @@
 }
 
 html { scroll-behavior: smooth; background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); min-height: 100vh; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 var(--sans);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 ::selection { background: var(--accent); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 main:focus { outline: none; }

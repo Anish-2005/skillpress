@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import localFont from "next/font/local"
-import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { getSkills } from "@/lib/skills.mjs"
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const skills = getSkills().map(toCatalogSkill)
   return (
-    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${instrument.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${instrument.variable} ${GeistMono.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: bootTheme }} /></head>
       <body id="top">
         <a className="skip-link" href="#main">Skip to content</a>
