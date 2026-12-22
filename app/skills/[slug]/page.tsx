@@ -3,7 +3,8 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, FileCode2 } from "lucide-react"
 import { getSkill, getSkills } from "@/lib/skills.mjs"
-import { SkillArt } from "@/components/skill-art"
+import { PublicationCover } from "@/components/publication-cover"
+import { comparePublications, publicationNumber } from "@/lib/publications"
 import { CopyButton } from "@/components/copy-button"
 import { fileAnchor, SkillMarkdown } from "@/components/skill-markdown"
 import { SkillDemo } from "@/components/skill-demo"
@@ -44,6 +45,12 @@ export default async function SkillPage({ params }: Props) {
   const archive = skill.downloadUrl?.split("/").pop()
   const related = (skill.related.length ? skill.related.map(getSkill) : getSkills().filter((other) => other.category === skill.category && other.slug !== skill.slug)).filter((other) => other !== undefined)
   const starter = skill.starterPrompt
+  const publications = [...getSkills()].sort(comparePublications)
+  const issue = publicationNumber(skill.slug, publications.findIndex(({ slug }) => slug === skill.slug) + 1)
+  const publicPublications = publications.filter(({ downloadUrl }) => downloadUrl)
+  const position = publicPublications.findIndex(({ slug }) => slug === skill.slug)
+  const previous = position > 0 ? publicPublications[position - 1] : undefined
+  const next = position >= 0 ? publicPublications[position + 1] : undefined
   const extraPreview = skill.preview && !skill.examples.some(({ path }) => path === skill.preview?.path)
     ? skill.files.find(({ path }) => path === skill.preview?.path)
     : undefined
@@ -57,20 +64,23 @@ export default async function SkillPage({ params }: Props) {
       url: `https://skills.anishseth.in/skills/${skill.slug}`,
       creator: { "@type": "Person", name: "Anish Seth", url: "https://anishseth.in" },
     }} />
-    <nav className="detail-crumb" aria-label="Breadcrumb"><Link href="/skills"><ArrowLeft size={15} aria-hidden="true" /> All skills</Link><span>/</span><span aria-current="page">{skill.name}</span></nav>
+    <div className="detail-running-head">
+      <nav className="detail-crumb" aria-label="Breadcrumb"><Link href="/skills"><ArrowLeft size={15} aria-hidden="true" /> All skills</Link><span aria-hidden="true">/</span><span aria-current="page">{skill.name}</span></nav>
+      <span className="detail-issue">Publication {String(issue).padStart(2, "0")}</span>
+    </div>
     <header className="detail-hero">
-      <div>
-        <p className="eyebrow"><span className="orange-dot" /> {skill.category} <span aria-hidden="true">/</span> v{skill.version}</p>
+      <div className="detail-masthead">
+        <p className="detail-edition"><span>{skill.category}</span><span>v{skill.version}</span></p>
         <h1>{skill.name}</h1>
         <p className="detail-description">{skill.intro ?? skill.description}</p>
         <p className="maturity"><span>{skill.status}</span>{skill.status === "candidate" && " Awaiting documented output-quality evaluation."}</p>
         <div className="actions">
           {skill.downloadUrl && <a download href={skill.downloadUrl} className="button button-primary"><Download size={17} aria-hidden="true" /> Download skill</a>}
           {starter && <CopyButton text={starter} label="Copy starter prompt" />}
-          <a className="button button-secondary" href={skill.sourceUrl}>GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="text-link detail-source" href={skill.sourceUrl}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
         </div>
       </div>
-      <div className="detail-art"><SkillArt slug={skill.slug} accent={skill.accent} icon={skill.icon} /></div>
+      <div className="detail-art" aria-hidden="true"><PublicationCover {...skill} index={issue} /></div>
     </header>
     <div className="detail-layout">
       <nav className="detail-nav" aria-label="On this page">
@@ -137,5 +147,15 @@ export default async function SkillPage({ params }: Props) {
         </section>}
       </div>
     </div>
+    {(previous || next) && <nav className="detail-neighbors" aria-label="Neighboring publications">
+      {previous && <Link href={`/skills/${previous.slug}`} className="detail-neighbor">
+        <span><ArrowLeft size={15} aria-hidden="true" /> Previous publication</span>
+        <strong>{previous.name}</strong>
+      </Link>}
+      {next && <Link href={`/skills/${next.slug}`} className="detail-neighbor detail-neighbor-next">
+        <span>Next publication <ArrowRight size={15} aria-hidden="true" /></span>
+        <strong>{next.name}</strong>
+      </Link>}
+    </nav>}
   </div>
 }
