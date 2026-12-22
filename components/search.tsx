@@ -61,7 +61,7 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
   return (
     <>
       <button ref={trigger} type="button" className="site-search-trigger" onClick={openSearch} aria-keyshortcuts="Control+K Meta+K">
-        <Search size={17} aria-hidden="true" /><span>Search</span><kbd aria-hidden="true">Ctrl/⌘ K</kbd>
+        <Search size={17} aria-hidden="true" /><span>Search</span>
       </button>
       <dialog
         ref={dialog}

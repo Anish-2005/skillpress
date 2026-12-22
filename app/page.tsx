@@ -51,7 +51,7 @@ export default function Home() {
     <section className="home-collection" id="collection" aria-labelledby="collection-title">
       <div className="wrap">
         <div className="section-heading">
-          <div><p className="eyebrow">{skills.length} workflows</p><h2 id="collection-title">Explore the archive</h2></div>
+          <h2 id="collection-title">Explore the archive</h2>
           {skills.length > 0 && <a className="button button-secondary" href={collectionDownload} download><Download size={17} aria-hidden="true" /> Download collection</a>}
         </div>
         <Catalog skills={skills.map(toCatalogSkill)} />

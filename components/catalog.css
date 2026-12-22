@@ -211,11 +211,10 @@
   align-items: center;
   justify-content: center;
   color: var(--text);
-  font: 500 .71rem var(--mono);
+  font: 500 .8125rem var(--sans);
   cursor: pointer;
 }
 .site-search-trigger:hover { color: var(--accent); }
-.site-search-trigger kbd { color: var(--dim); font: .64rem var(--mono); white-space: nowrap; }
 .site-search-dialog {
   position: fixed;
   inset: clamp(2.75rem,13vh,9rem) 0 auto;
@@ -283,7 +282,6 @@ body:has(.site-search-dialog[open]) { overflow: hidden; }
   .catalog-view { padding-inline: .2rem 0; }
   .catalog-view button { min-width: 2.65rem; justify-content: center; }
   .catalog-view button span, .site-search-trigger span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-  .site-search-trigger kbd { display: none; }
   .index-item {
     grid-template-columns: 3ch minmax(0,1fr) auto;
     grid-template-areas: "number name zip" ". category version" ". description description";

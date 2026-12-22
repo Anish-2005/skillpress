@@ -54,8 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="header-actions">
               <SiteSearch skills={skills} />
               <ThemeSwitch />
-              <a className="header-git" href={repo}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
-              <MobileNav><PressLinks /><a href={repo}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a></MobileNav>
+              <MobileNav><PressLinks /></MobileNav>
             </div>
           </div>
         </header>
