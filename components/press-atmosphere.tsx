@@ -2,7 +2,7 @@ import { traceMark } from "@/lib/brand"
 
 export function PressAtmosphere() {
   return (
-    <svg className="site-atmosphere" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+    <svg className="press-atmosphere" viewBox="0 0 420 420" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="press-atmosphere-glow">
           <stop stopColor="var(--signal)" stopOpacity=".28" />
