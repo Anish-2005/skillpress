@@ -70,6 +70,7 @@
   font-size: max(16px,.95rem);
 }
 .catalog-input input::placeholder, .site-search-field input::placeholder { color: var(--dim); }
+.catalog-input input::-webkit-search-cancel-button, .site-search-field input::-webkit-search-cancel-button { appearance: none; }
 .catalog-input:focus-within { outline: 1px solid var(--accent); }
 .catalog-input input:focus-visible, .site-search-field input:focus-visible { outline: none; }
 .catalog-select {
