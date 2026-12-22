@@ -106,8 +106,10 @@ test("theme selection carries across articles and reload", async ({ page }, info
   await expect(root).toHaveAttribute("data-theme", "dark");
   await expect(theme).toHaveAttribute("aria-pressed", "true");
   await expect(root).not.toHaveAttribute("data-theme-transition", /.+/);
-  const darkSurfaces = await readSurfaces();
-  expect(darkSurfaces.every((surface, index) => surface !== lightSurfaces[index])).toBe(true);
+  await expect.poll(async () => {
+    const darkSurfaces = await readSurfaces();
+    return darkSurfaces.every((surface, index) => surface !== lightSurfaces[index]);
+  }).toBe(true);
   if (process.env.SKILLPRESS_SCREENSHOTS) {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: info.outputPath("dark-home.png"), animations: "disabled" });
