@@ -8,14 +8,15 @@ export function FixturePicker({ title, description, items }: { title: string; de
   const [selected, setSelected] = useState(0)
   const fixture = items[selected]
   if (!fixture) return null
-  return <div className="demo-panel">
+  return <div className="demo-panel editorial-demo">
     <h3>{title}</h3>
     <p>{description}</p>
-    <label className="fixture-label">Select a fixture
-      <select value={selected} onChange={(event) => setSelected(Number(event.target.value))}>
-        {items.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
-      </select>
-    </label>
+    <div className="demo-steps" role="group" aria-label="Choose a synthetic fixture">
+      {items.map(({ label }, index) => <button type="button" key={label} aria-pressed={selected === index} onClick={() => setSelected(index)}>
+        <span>{String(index + 1).padStart(2, "0")}</span>{label}
+      </button>)}
+    </div>
+    <p className="eyebrow" aria-live="polite">{fixture.label}</p>
     <pre className="source-content" tabIndex={0}><code>{JSON.stringify(fixture.value, null, 2)}</code></pre>
   </div>
 }

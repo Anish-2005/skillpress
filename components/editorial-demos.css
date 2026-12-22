@@ -1,0 +1,13 @@
+.editorial-demo > .eyebrow { margin-block: 6px 5px; }
+.demo-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,125px),1fr)); gap: 5px; margin-block: 13px; }
+.demo-steps button { color: var(--text); padding: 7px 9px; border: 1px solid var(--line); min-height: 50px; text-align: left; font-size: 13px; line-height: 1.25; }
+.demo-steps button span { display: block; color: var(--dim); font: 10px/1.5 var(--mono); }
+.demo-steps button:hover, .demo-steps button[aria-pressed=true] { border-color: var(--accent); }
+.demo-steps button[aria-pressed=true] span { color: var(--accent); }
+.pulse-waveform { width: 100%; height: 96px; color: var(--text); background: var(--surface-2); }
+.pulse-grid { stroke: var(--line); stroke-width: 1; }
+.pulse-unplayed { stroke: var(--text); stroke-opacity: .66; stroke-width: 1.15; }
+.pulse-played, .pulse-playhead { stroke: var(--accent); stroke-width: 1.3; }
+.pulse-controls { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 11px; align-items: center; margin-top: 8px; }
+.pulse-controls input { width: 100%; accent-color: var(--accent); }
+.pulse-controls output { color: var(--dim); font: 11px var(--mono); }

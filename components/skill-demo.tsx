@@ -1,8 +1,11 @@
 import { FixturePicker, WorkspaceExample } from "./skill-demo-controls"
 import type { Skill } from "@/lib/skills.mjs"
+import { PulsecutExample } from "./pulsecut-example"
+import "./editorial-demos.css"
 
 export function SkillDemo({ slug, files }: Pick<Skill, "slug" | "files">) {
   const text = (name: string) => files.find(({ path }) => path === name)?.content
+  if (slug === "pulsecut") return <PulsecutExample />
   if (slug === "inkframe") {
     const player = text("scripts/player.html")
     const scene = text("scripts/scene.js")
