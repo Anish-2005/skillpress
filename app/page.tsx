@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Download } from "lucide-react"
 import { Catalog } from "@/components/catalog"
 import { toCatalogSkill } from "@/components/catalog-data"
 import { CoverDeck } from "@/components/cover-deck"
+import { PressAtmosphere } from "@/components/press-atmosphere"
 import { StructuredData } from "@/components/structured-data"
 import { getSkills } from "@/lib/skills.mjs"
 import { collectionDownload } from "@/lib/site"
@@ -30,6 +31,7 @@ export default function Home() {
       })) },
     }} />
     <section className="press-hero" aria-labelledby="press-title">
+      <PressAtmosphere />
       <div className="wrap press-sheet">
         <div className="archive-opening">
           <div>
