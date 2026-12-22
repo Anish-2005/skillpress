@@ -98,8 +98,9 @@
   grid-column: 1;
   grid-row: 2;
   align-self: end;
-  font: 520 clamp(1.1rem, 2.25vw, 1.8rem)/1.15 var(--display, system-ui);
-  letter-spacing: -.035em;
+  font: 600 clamp(1.1rem, 2.25vw, 1.8rem)/1.2 var(--display, system-ui);
+  font-stretch: 105%;
+  letter-spacing: -.025em;
 }
 
 .docs-link-number {
@@ -113,7 +114,7 @@
   font: .68rem/1 var(--mono);
 }
 
-.docs-link-summary { grid-column: 1 / -1; color: var(--muted); line-height: 1.5; }
+.docs-link-summary { grid-column: 1 / -1; color: var(--muted); line-height: 1.55; }
 .docs-links a svg { grid-column: 2; grid-row: 1; color: var(--accent); transition: transform 160ms; }
 .docs-links a:hover svg { transform: translate(2px, -2px); }
 
