@@ -31,13 +31,13 @@ export function CoverDeck({ publications }: { publications: DeckPublication[] })
         stage.current?.style.removeProperty("--pointer-x")
         stage.current?.style.removeProperty("--pointer-y")
       }}>
-      {publications.map((item, position) => <Link
-        key={item.slug} href={`/skills/${item.slug}`}
-        aria-label={`Open ${item.name}, publication ${item.index}`}
+      {publications.map((item, position) => <div key={item.slug}
         className="deck-book" data-position={position + 1} data-selected={selected.slug === item.slug}
-        onPointerEnter={() => setActive(item.slug)} onFocus={() => setActive(item.slug)}>
+        onPointerEnter={() => setActive(item.slug)}>
         <div className="deck-binding"><PublicationCover {...item} /></div>
-      </Link>)}
+        <Link className="deck-target" href={`/skills/${item.slug}`} onFocus={() => setActive(item.slug)}
+          aria-label={`Open ${item.name}, publication ${item.index}`} />
+      </div>)}
     </div>
     <div className="cover-deck-picker" role="group" aria-label="Select a publication">
       {publications.map((item) => <button type="button" key={item.slug}
@@ -45,7 +45,7 @@ export function CoverDeck({ publications }: { publications: DeckPublication[] })
     </div>
     <figcaption className="cover-deck-caption">
       <span><span className="deck-bullet" /> <strong>{selected.name}</strong><span className="deck-category"> / {selected.category} / v{selected.version}</span></span>
-      <Link href={`/skills/${selected.slug}`} aria-label={`Read ${selected.name}`}>Read publication <ArrowUpRight size={14} aria-hidden="true" /></Link>
+      <Link href={`/skills/${selected.slug}`}>Read publication<span className="sr-only">: {selected.name}</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
     </figcaption>
   </figure>
 }

@@ -71,7 +71,8 @@
 .deck-book[data-position="3"] { --turn: -6deg; left: 49%; top: 13%; }
 .deck-book[data-position="4"] { --turn: 10deg; left: 68%; top: 3%; }
 .deck-book[data-selected=true] { z-index: 3; }
-.deck-book:is(:hover,:focus-visible) { --lift: -8px; z-index: 4; }
+.deck-book:is(:hover,:focus-within) { --lift: -8px; z-index: 4; }
+.deck-target { position: absolute; inset: 0; }
 .deck-binding {
   position: relative;
   box-shadow: 2px 3px 0 #b3a791, 4px 5px 0 #786650, 6px 9px 14px #27190535, 11px 23px 27px #21130035;
