@@ -17,15 +17,17 @@ export default function SkillsPage() {
     <section className="wrap catalog-page" aria-labelledby="catalog-page-title">
       <header className="catalog-page-header">
         <div>
-          <p className="eyebrow">The collection</p>
+          <p className="eyebrow">Skillpress / The collection</p>
           <h1 id="catalog-page-title">Skills</h1>
-          <p>Find a workflow for the job, inspect its files, and download it for your agent.</p>
         </div>
-        {skills.some((skill) => skill.downloadUrl) && (
-          <a className="button" href={collectionDownload} download>
-            <ArrowDownToLine size={16} aria-hidden="true" /> Download collection
-          </a>
-        )}
+        <div className="catalog-page-aside">
+          <p>Browse the publications, inspect the source, and take a workflow back to your own projects.</p>
+          {skills.some((skill) => skill.downloadUrl) && (
+            <a className="text-link" href={collectionDownload} download>
+              Download collection <ArrowDownToLine size={15} aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </header>
       <Catalog skills={skills} heading="h2" />
     </section>
