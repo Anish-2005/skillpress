@@ -1,6 +1,9 @@
+import { registration, traceMark } from "@/lib/brand"
+
 export function PressMark() {
-  return <svg aria-hidden="true" width="27" height="27" viewBox="0 0 36 36" fill="none">
-    <path d="M6 10 18 4l12 6-12 6-12-6Z" fill="currentColor" />
-    <path d="m6 16 12 6 12-6M6 22l12 6 12-6M11 28l7 4 7-4" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="square" />
+  return <svg className="press-mark" aria-hidden="true" width="32" height="32" viewBox="0 0 64 64" fill="none">
+    <path d={registration} stroke="var(--accent)" strokeWidth="2" />
+    <path d={traceMark} stroke="currentColor" strokeWidth="6.8" strokeLinejoin="miter" strokeLinecap="round" strokeMiterlimit="12" />
+    <circle cx="55.6" cy="24.6" r="3.4" fill="var(--accent)" />
   </svg>
 }
