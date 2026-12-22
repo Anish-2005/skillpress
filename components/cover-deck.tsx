@@ -75,9 +75,6 @@ export function CoverDeck({ publications }: { publications: DeckPublication[] })
       </button>)}
     </div>
     <div className="cover-deck-stage" id={stage}>
-      <svg viewBox="0 0 580 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="deck-contours">
-        <path d="M-47 305C66 299 50 80 169 52s192 27 257-13 99-83 178-77M-40 329C85 321 74 104 185 75s177 29 253-10 89-78 164-83M-33 354C107 343 92 127 200 99s166 29 247-12 90-69 158-80M-26 378C128 366 115 150 218 123s155 31 238-13 89-59 158-76M-19 400C150 389 135 174 234 146s140 29 229-12 74-49 151-72" />
-      </svg>
       <span className="deck-folio" aria-hidden="true">{String(selected.index).padStart(2, "0")}</span>
       <div className="deck-book" key={selected.slug}>
         <PublicationCover {...selected} />

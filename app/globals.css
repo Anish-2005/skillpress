@@ -10,7 +10,7 @@
   --text: #172d29;
   --muted: #3e5951;
   --dim: #506b61;
-  --line: #cbd9ce;
+  --line: #d7e1d9;
   --control: #779287;
   --accent: #005e53;
   --signal: #547526;
@@ -33,7 +33,7 @@
   --text: #edf6ee;
   --muted: #c1d9d4;
   --dim: #a8c3bd;
-  --line: #365757;
+  --line: #284244;
   --control: #6c8a83;
   --accent: #dff482;
   --signal: #dff482;
@@ -41,11 +41,15 @@
   --ink-button-text: #15312e;
 }
 
-html { scroll-behavior: smooth; background: var(--bg); }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 54rem 38rem at 100% 0%, color-mix(in srgb, var(--signal) 5%, transparent), transparent 75%);
+}
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font: 400 16px/1.6 var(--sans);
   font-kerning: normal;
