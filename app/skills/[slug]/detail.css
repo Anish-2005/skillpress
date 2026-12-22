@@ -38,7 +38,7 @@
   letter-spacing: -.04em;
   overflow-wrap: anywhere;
 }
-.detail-description { max-width: 31ch; color: var(--muted); font-size: clamp(1.07rem,1.65vw,1.43rem); line-height: 1.4; }
+.detail-description { max-width: 32ch; color: var(--muted); font-size: clamp(1.08rem,1.65vw,1.43rem); line-height: 1.48; }
 .detail-exhibit {
   grid-area: exhibit;
   display: grid;
@@ -74,8 +74,8 @@
   min-height: 2.75rem;
   padding: .3rem .15rem;
   color: var(--muted);
-  font: .86rem/1.35 var(--sans);
-  letter-spacing: .02em;
+  font: 500 .9rem/1.4 var(--sans);
+  letter-spacing: 0;
 }
 .detail-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .18rem; }
 .detail-content { min-width: 0; }
@@ -102,8 +102,8 @@
 .skill-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--line); margin: 1.3rem 0 1.4rem; }
 .skill-facts > div { border-bottom: 1px solid var(--line); padding: .85rem 1rem .85rem 0; }
 .skill-facts > div:nth-child(even) { border-inline-start: 1px solid var(--line); padding-inline-start: 1rem; }
-.skill-facts h3, .demo-panel h3 { color: var(--text); font: 700 1.1rem/1.2 var(--display, var(--sans)); }
-.skill-facts ul { list-style: disc; padding-left: 1rem; color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+.skill-facts h3, .demo-panel h3 { color: var(--text); font: 620 1.1rem/1.25 var(--display, var(--sans)); font-stretch: 105%; letter-spacing: -.015em; }
+.skill-facts ul { list-style: disc; padding-left: 1rem; color: var(--muted); font-size: .94rem; line-height: 1.55; margin-top: .4rem; }
 .skill-facts li + li { margin-top: .3rem; }
 .detail-disclosure { border-block: 1px solid var(--line); background: var(--surface); margin-bottom: .55rem; }
 .detail-disclosure > summary, .file-row > summary {
@@ -165,7 +165,7 @@
 .detail-neighbor:hover { background: var(--surface); }
 .detail-neighbor > span { display: flex; gap: .4rem; align-items: center; color: var(--muted); font: .65rem/1.22 var(--mono); text-transform: uppercase; }
 .detail-neighbor svg { flex: none; }
-.detail-neighbor strong { font: 730 clamp(1.1rem,4vw,2.75rem)/1 var(--display,var(--sans)); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.detail-neighbor strong { font: 620 clamp(1.1rem,4vw,2.75rem)/1.08 var(--display,var(--sans)); font-stretch: 106%; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .detail-neighbor-next { grid-column: 2; text-align: end; border-inline-start: 1px solid var(--line); }
 .detail-neighbor-next > span { justify-content: end; }
 
