@@ -8,7 +8,7 @@
 .archive-edition i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
 .press-masthead { margin: 6px 0 0; font: 400 clamp(77px, 12.4vw, 182px)/.82 var(--editorial); letter-spacing: -.047em; }
 .press-lede { max-width: 400px; padding-bottom: 1px; }
-.press-lede > p { font-size: clamp(19px, 2vw, 27px); font-weight: 540; line-height: 1.15; letter-spacing: -.045em; }
+.press-lede > p { font-size: clamp(20px, 2vw, 27px); font-weight: 520; line-height: 1.24; letter-spacing: -.025em; text-wrap: balance; }
 .press-lede > span { display: block; color: var(--muted); margin-top: 6px; font-size: 13px; }
 .press-lede .actions { margin-top: 14px; }
 .press-use { color: var(--text); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 5px; font-size: 13px; }
