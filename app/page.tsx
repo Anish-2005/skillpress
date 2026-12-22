@@ -40,7 +40,7 @@ export default function Home() {
           </div>
           <div className="press-lede">
             <p>AI workflows from the things I make.</p>
-            <span>Engineering, design, and creative production. <span className="whitespace-nowrap">Curated by Anish Seth.</span></span>
+            <span>Engineering, design, and creative production. <span className="whitespace-nowrap">Curated by <a className="press-curator" href="https://anishseth.in">Anish Seth</a>.</span></span>
             <div className="actions">
               <a className="button button-primary" href="#collection">Browse collection <ArrowDown size={15} aria-hidden="true" /></a>
               <Link className="press-use" href="/docs/getting-started">How to use <ArrowUpRight size={15} aria-hidden="true" /></Link>
