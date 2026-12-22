@@ -80,7 +80,9 @@ export default async function SkillPage({ params }: Props) {
           <a className="text-link detail-source" href={skill.sourceUrl}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
         </div>
       </div>
-      <div className="detail-art" aria-hidden="true"><PublicationCover {...skill} index={issue} /></div>
+      <div className="detail-exhibit" aria-hidden="true">
+        <div className="detail-art"><PublicationCover {...skill} index={issue} /></div>
+      </div>
     </header>
     <div className="detail-layout">
       <nav className="detail-nav" aria-label="On this page">
