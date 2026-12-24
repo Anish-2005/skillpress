@@ -10,13 +10,10 @@ export function SkillDemo({ slug, files }: Pick<Skill, "slug" | "files">) {
     const player = text("scripts/player.html")
     const scene = text("scripts/scene.js")
     if (!player || !scene) return null
-    const sandboxedPlayer = player
-      .replace("<!doctype html>", '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; media-src data:">')
-      .replace('<script src="scene.js"></script>', () => `<script>${scene}</script>`)
     return <div className="demo-panel">
       <h3>Bundled player test</h3>
       <p>Scrub the sample ball through 24 drawn frames. This tests playback and frame stepping.</p>
-      <iframe loading="lazy" title="Inkframe bundled playback sample" sandbox="allow-scripts" srcDoc={sandboxedPlayer} />
+      <iframe loading="lazy" title="Inkframe bundled playback sample" sandbox="allow-scripts" src="/samples/inkframe-player" />
     </div>
   }
   if (slug === "rewind") {

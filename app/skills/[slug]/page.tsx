@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, FileCode2 } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download } from "lucide-react"
 import { getSkill, getSkills } from "@/lib/skills.mjs"
 import { PublicationCover } from "@/components/publication-cover"
 import { comparePublications, publicationNumber } from "@/lib/publications"
@@ -8,6 +8,7 @@ import { CopyButton } from "@/components/copy-button"
 import { fileAnchor, SkillMarkdown } from "@/components/skill-markdown"
 import { SkillDemo } from "@/components/skill-demo"
 import { StructuredData } from "@/components/structured-data"
+import { FileSource } from "@/components/file-source"
 import { pageMetadata } from "@/lib/page-metadata"
 import { creator, siteUrl } from "@/lib/site"
 import { skillTopicPath, skillTopics } from "@/lib/skill-topics"
@@ -139,7 +140,7 @@ export default async function SkillPage({ params }: Props) {
         </div>
       </div>
       <div className="detail-exhibit" aria-hidden="true">
-        <div className="detail-art"><PublicationCover {...skill} index={issue} /></div>
+        <div className="detail-art"><PublicationCover {...skill} index={issue} eager imageSizes="(max-width: 640px) 56vw, 310px" /></div>
       </div>
     </header>
     <div className="detail-layout">
@@ -194,13 +195,10 @@ export default async function SkillPage({ params }: Props) {
         <section id="files" className="detail-section">
           <h2>File explorer</h2>
           <p>Inspect the instructions, supporting references, and helpers included with this skill.</p>
-          <div className="file-list">
-            {skill.files.map(({ path, content, bytes }) => <details className="file-row" id={fileAnchor(path)} key={path}>
-              <summary><FileCode2 size={16} aria-hidden="true" /><span>{path}</span><span className="file-size">{bytes.toLocaleString("en-US")} B</span></summary>
-              {content !== null ? <pre className="source-content" tabIndex={0}><code>{content}</code></pre>
-                : <p className="file-binary">Open this asset from the downloaded skill.</p>}
-            </details>)}
-          </div>
+          <FileSource key={skill.slug} endpoint={`/skills/${skill.slug}/files/${skill.version}`}
+            files={skill.files.map(({ path, content, bytes }) => ({
+              id: fileAnchor(path), path, bytes: `${bytes.toLocaleString("en-US")} B`, hasPreview: content !== null,
+            }))} />
         </section>
         {related.length > 0 && <section className="detail-section" id="related"><h2>Related skills</h2>
           <ul className="related-list">
