@@ -128,6 +128,7 @@
   animation: catalog-enter 210ms both;
 }
 .gallery-item, .gallery-link, .gallery-art { min-width: 0; }
+.gallery-item { display: flex; flex-direction: column; }
 .gallery-link { display: block; }
 .gallery-art {
   display: grid;
@@ -136,11 +137,17 @@
   padding: 10% 17%;
   border-radius: clamp(.65rem,2vw,1.4rem);
   background: var(--surface-2);
-  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+  background-image: radial-gradient(ellipse at 52% 15%, color-mix(in srgb, var(--surface) 82%, transparent), transparent 75%);
+  overflow: hidden;
+  isolation: isolate;
 }
-.gallery-art > * { width: 100%; box-shadow: 0 .5rem 1.4rem rgb(0 22 24 / .16); }
-@media (hover: hover) {
-  .gallery-link:hover .gallery-art { transform: translateY(-4px); }
+.gallery-art > * { width: 100%; box-shadow: 2px 3px 0 rgb(8 28 22 / .22), 0 .7rem 1.5rem rgb(0 22 24 / .2); }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-art > * { transition: transform 250ms var(--ease); }
+  .gallery-link:focus-visible .gallery-art > * { transform: translateY(-3px) rotate(-2deg) scale(1.03); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-link:hover .gallery-art > * { transform: translateY(-3px) rotate(-2deg) scale(1.03); }
 }
 .gallery-name {
   display: flex;
@@ -154,12 +161,21 @@
 }
 .gallery-name svg, .index-name svg { flex: none; color: var(--muted); transition: transform 150ms ease; }
 .gallery-link:hover svg, .index-name a:hover svg { color: var(--accent); transform: translate(2px,-2px); }
+.gallery-description {
+  color: var(--muted);
+  font-size: clamp(.83rem, 1.25vw, .98rem);
+  line-height: 1.45;
+  margin-block: .38rem .8rem;
+  text-wrap: pretty;
+}
 .gallery-caption {
   display: flex;
   gap: .25rem;
   justify-content: space-between;
   align-items: start;
-  padding-block: .2rem 0;
+  margin-top: auto;
+  padding-block: .35rem 0;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font: 500 clamp(.58rem,1.07vw,.72rem)/1.42 var(--mono);
   text-transform: uppercase;

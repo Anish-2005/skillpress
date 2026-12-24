@@ -73,6 +73,7 @@ function GalleryItem({ skill, heading: Heading, issue }: { skill: CatalogSkill; 
         <div className="gallery-art" aria-hidden="true"><PublicationCover {...skill} index={issue} /></div>
         <Heading className="gallery-name">{skill.name}<ArrowUpRight aria-hidden="true" size={19} /></Heading>
       </Link>
+      <p className="gallery-description">{skill.intro ?? skill.description}</p>
       <div className="gallery-caption">
         <div>
           <span>{formatIssue(issue)} / {skill.category}</span>
