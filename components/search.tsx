@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Search, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { matchingSkills, type CatalogSkill } from "./catalog-data";
 import { comparePublications, publicationNumber } from "@/lib/publications";
 import "./catalog.css";
@@ -14,21 +14,31 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
   const needle = query.trim().toLowerCase();
-  const results = matchingSkills(skills, query).sort(
+  const results = open ? matchingSkills(skills, query).sort(
     (a, b) => Number(b.slug.startsWith(needle)) - Number(a.slug.startsWith(needle)),
-  );
+  ) : [];
   const visible = results.slice(0, 7);
-  const issues = new Map([...skills].sort(comparePublications).map((skill, index) => [skill.slug, publicationNumber(skill.slug, index + 1)]));
+  const issues = open
+    ? new Map([...skills].sort(comparePublications).map((skill, index) => [skill.slug, publicationNumber(skill.slug, index + 1)]))
+    : null;
 
-  function openSearch() {
-    if (!dialog.current?.open) {
-      const focused = document.activeElement;
-      restoreFocus.current = focused instanceof HTMLElement && focused !== document.body ? focused : trigger.current;
-      dialog.current?.showModal();
+  const openSearch = useCallback(() => {
+    if (dialog.current?.open) {
+      input.current?.focus();
+      return;
     }
+    const focused = document.activeElement;
+    restoreFocus.current = focused instanceof HTMLElement && focused !== document.body ? focused : trigger.current;
+    setOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open || !dialog.current || dialog.current.open) return;
+    dialog.current.showModal();
     input.current?.focus();
-  }
+  }, [open]);
 
   useEffect(() => {
     function searchShortcut(event: globalThis.KeyboardEvent) {
@@ -38,7 +48,7 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
     }
     window.addEventListener("keydown", searchShortcut);
     return () => window.removeEventListener("keydown", searchShortcut);
-  }, []);
+  }, [openSearch]);
 
   function moveFocus(event: KeyboardEvent<HTMLDialogElement>) {
     const links = Array.from(list.current?.querySelectorAll("a") ?? []);
@@ -63,13 +73,14 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
       <button ref={trigger} type="button" className="site-search-trigger" onClick={openSearch} aria-keyshortcuts="Control+K Meta+K">
         <Search size={17} aria-hidden="true" /><span>Search</span>
       </button>
-      <dialog
+      {open && <dialog
         ref={dialog}
         aria-label="Search the collection"
         className="site-search-dialog"
         onKeyDown={moveFocus}
         onClick={(event) => { if (event.target === event.currentTarget) closeSearch(); }}
         onClose={() => {
+          setOpen(false);
           setQuery("");
           restoreFocus.current?.focus();
         }}
@@ -85,8 +96,8 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
             <ul ref={list} className="site-search-results">
               {visible.map((skill) => (
                 <li key={skill.slug}>
-                  <Link href={`/skills/${skill.slug}`} onClick={closeSearch}>
-                    <span className="site-search-result-issue" aria-hidden="true">{String(issues.get(skill.slug)).padStart(2, "0")}</span>
+                  <Link href={`/skills/${skill.slug}`} prefetch={false} onClick={closeSearch}>
+                    <span className="site-search-result-issue" aria-hidden="true">{String(issues?.get(skill.slug)).padStart(2, "0")}</span>
                     <span><strong>{skill.name}</strong><small>{skill.category}</small></span>
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
@@ -98,7 +109,7 @@ export function SiteSearch({ skills }: { skills: CatalogSkill[] }) {
             Browse {query ? "matching skills" : "the collection"} <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
-      </dialog>
+      </dialog>}
     </>
   );
 }

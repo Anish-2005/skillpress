@@ -69,7 +69,7 @@ function DownloadLink({ skill }: { skill: CatalogSkill }) {
 function GalleryItem({ skill, heading: Heading, issue }: { skill: CatalogSkill; heading: "h2" | "h3"; issue: number }) {
   return (
     <article className="gallery-item">
-      <Link href={`/skills/${skill.slug}`} className="gallery-link">
+      <Link href={`/skills/${skill.slug}`} className="gallery-link" prefetch={false}>
         <div className="gallery-art" aria-hidden="true"><PublicationCover {...skill} index={issue} /></div>
         <Heading className="gallery-name">{skill.name}<ArrowUpRight aria-hidden="true" size={19} /></Heading>
       </Link>
@@ -89,7 +89,7 @@ function IndexItem({ skill, heading: Heading, issue }: { skill: CatalogSkill; he
   return (
     <article className="index-item">
       <span className="index-number">{formatIssue(issue)}</span>
-      <Heading className="index-name"><Link href={`/skills/${skill.slug}`}>{skill.name}<ArrowUpRight aria-hidden="true" size={17} /></Link></Heading>
+      <Heading className="index-name"><Link href={`/skills/${skill.slug}`} prefetch={false}>{skill.name}<ArrowUpRight aria-hidden="true" size={17} /></Link></Heading>
       <span className="index-category">{skill.category}</span>
       <p className="index-description">{skill.intro ?? skill.description}</p>
       <span className="index-version">v{skill.version} <small>{skill.status}</small></span>

@@ -155,6 +155,7 @@
 .gallery-link { display: block; }
 .gallery-art {
   display: grid;
+  content-visibility: auto;
   align-items: center;
   aspect-ratio: 1 / 1.08;
   padding: 10% 17%;
