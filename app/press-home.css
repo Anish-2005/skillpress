@@ -3,27 +3,29 @@
   isolation: isolate;
   overflow: hidden;
   background-color: var(--hero);
-  background-image: radial-gradient(ellipse 82% 86% at 90% 0%, color-mix(in srgb, var(--signal) 5%, var(--hero)), transparent 76%);
+  background-image:
+    radial-gradient(ellipse at 78% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 57%),
+    linear-gradient(160deg, transparent 40%, color-mix(in srgb, var(--bg) 64%, transparent));
   color: var(--text);
 }
 .press-atmosphere {
   position: absolute;
   z-index: 0;
-  top: -4rem;
-  right: -8%;
-  width: min(42vw, 560px);
+  top: -8rem;
+  right: -3%;
+  width: min(48vw, 670px);
   height: auto;
   pointer-events: none;
 }
 .press-atmosphere path { opacity: .07; }
 .press-sheet { position: relative; z-index: 1; padding-block: clamp(28px, 4.5vw, 66px) clamp(30px, 4.5vw, 62px); }
-.archive-opening { display: flex; align-items: end; justify-content: space-between; gap: 22px 40px; margin-bottom: clamp(23px, 4vw, 48px); }
+.archive-opening { display: flex; align-items: end; justify-content: space-between; gap: 22px 40px; margin-bottom: clamp(25px, 4.2vw, 54px); }
 .archive-edition { color: var(--muted); letter-spacing: .11em; }
 .archive-edition i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
 .press-masthead { margin: 6px 0 0; font: 400 clamp(77px, 12.4vw, 182px)/.82 var(--editorial); letter-spacing: -.047em; }
 .press-lede { max-width: 400px; padding-bottom: 1px; }
-.press-lede > p { font-size: clamp(20px, 2vw, 27px); font-weight: 520; line-height: 1.24; letter-spacing: -.025em; text-wrap: balance; }
-.press-lede > span { display: block; color: var(--muted); margin-top: 6px; font-size: 13px; }
+.press-lede > p { font-size: clamp(21px, 2.35vw, 32px); font-weight: 530; line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+.press-lede > span { display: block; color: var(--muted); margin-top: 9px; font-size: 14px; }
 .press-curator {
   color: var(--accent);
   text-decoration: underline;
@@ -44,6 +46,7 @@
   border: 1px solid var(--line);
   border-radius: 17px;
   background: var(--surface);
+  box-shadow: 0 16px 40px -26px color-mix(in srgb, var(--accent) 42%, #071a17);
 }
 .cover-deck[data-publication=pulsecut] { --specimen: #d9e7f0; --specimen-ink: #375568; }
 .cover-deck[data-publication=shipbrief] { --specimen: #d6e9e0; --specimen-ink: #325d50; }
@@ -76,31 +79,42 @@
 .cover-deck-stage {
   position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden;
   min-height: clamp(255px, 25vw, 360px);
-  background: radial-gradient(ellipse at 54% 44%, color-mix(in srgb, var(--specimen-ink) 12%, var(--specimen)), var(--specimen) 72%);
+  background-color: var(--specimen);
+  background-image: radial-gradient(ellipse at 52% 24%, rgb(255 255 255 / .34), transparent 62%),
+    linear-gradient(145deg, transparent 38%, color-mix(in srgb, var(--specimen-ink) 19%, transparent));
   color: var(--specimen-ink);
-  transition: background 220ms var(--ease);
 }
-.deck-folio { position: absolute; left: 5%; bottom: -12%; color: transparent; -webkit-text-stroke: 1px var(--specimen-ink); opacity: .55; font: 700 clamp(150px, 20vw, 294px)/.9 var(--sans); letter-spacing: -.13em; }
+.deck-folio { position: absolute; left: 5%; bottom: -12%; color: transparent; -webkit-text-stroke: 1px var(--specimen-ink); opacity: .29; font: 700 clamp(150px, 20vw, 294px)/.9 var(--sans); letter-spacing: -.13em; }
 .deck-book {
   width: clamp(143px, 16.8vw, 242px); position: relative; margin-block: 23px;
   transform: rotate(-7deg); outline: 1px solid #1b37262e;
-  box-shadow: 3px 3px 0 #70816e, 9px 13px 22px #102b3050;
-  animation: examine-issue 230ms var(--ease) both;
+  box-shadow: 2px 2px 0 #a6a48b, 4px 4px 0 #617369, 13px 19px 30px #102b3059;
 }
 .deck-book:focus-within { outline: 3px solid var(--specimen-ink); outline-offset: 4px; }
 .deck-target { position: absolute; inset: 0; }
 @keyframes examine-issue {
-  from { opacity: .55; transform: translateY(7px) rotate(-4deg); }
+  from { opacity: .55; transform: translateY(9px) rotate(-3deg); }
   to { opacity: 1; transform: translateY(0) rotate(-7deg); }
 }
 .cover-deck-caption { min-width: 0; align-self: center; padding: clamp(14px, 3.2vw, 37px); }
 .deck-category { color: var(--muted); font-size: 10px; }
 .cover-deck-caption h2 { font: 400 clamp(39px, 5.3vw, 83px)/.86 var(--editorial); margin-block: 10px; overflow-wrap: anywhere; }
-.cover-deck-caption > p { color: var(--muted); font-size: 13px; max-width: 28ch; }
+.deck-story > p { color: var(--muted); font-size: 14px; max-width: 29ch; min-height: 3em; }
 .cover-deck-caption a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: var(--accent); margin-top: 7px; font-size: 13px; }
 .cover-deck-caption a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.deck-navigation { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
+.deck-navigation button {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--text);
+}
+.deck-navigation button:is(:hover, :focus-visible) { background: var(--surface-2); color: var(--accent); border-color: var(--control); }
+.deck-position { min-width: 4ch; color: var(--muted); font: 500 10px/1 var(--mono); text-align: center; }
+@keyframes deck-story-enter { from { opacity: .5; transform: translateY(5px); } }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cover-deck-stage { transition: background-color 360ms var(--ease), color 360ms var(--ease); }
+  .deck-book { animation: examine-issue 340ms var(--ease) both; }
+  .deck-story { animation: deck-story-enter 280ms var(--ease) both; }
   .deck-book { transition: translate 220ms var(--ease); }
   .cover-deck-caption a svg, .press-use svg { transition: transform 180ms var(--ease); }
   :is(.cover-deck-caption a, .press-use):is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
@@ -144,8 +158,11 @@
   .deck-folio { left: 4%; font-size: 125px; }
   .cover-deck-caption { padding-inline: 10px; }
   .cover-deck-caption h2 { font-size: clamp(27px, 8vw, 47px); }
-  .cover-deck-caption > p, .cover-deck-caption a { font-size: 11px; }
+  .deck-story > p, .cover-deck-caption a { font-size: 11px; }
   .cover-deck-caption a { gap: 4px; line-height: 1.2; }
   .deck-category { letter-spacing: .04em; font-size: 8px; }
   .section-heading { align-items: start; flex-direction: column; }
+}
+@media (max-width: 380px) {
+  .deck-position { display: none; }
 }

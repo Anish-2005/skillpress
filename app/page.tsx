@@ -39,7 +39,7 @@ export default function Home() {
             <h1 id="press-title" className="press-masthead">Skillpress</h1>
           </div>
           <div className="press-lede">
-            <p>AI workflows from the things I make.</p>
+            <p>Reusable workflows for AI agents.</p>
             <span>Engineering, design, and creative production. <span className="whitespace-nowrap">Curated by <a className="press-curator" href="https://anishseth.in">Anish Seth</a>.</span></span>
             <div className="actions">
               <a className="button button-primary" href="#collection">Browse collection <ArrowDown size={15} aria-hidden="true" /></a>
