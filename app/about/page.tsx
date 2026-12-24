@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DocumentMasthead } from "../docs/masthead";
 import "../docs/docs.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "The work and evaluation behind Anish Seth’s collection of AI agent skills.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata({
+  path: "/about",
+  title: "About Skillpress",
+  description: "Read how Anish Seth develops, packages, and evaluates reusable workflows for AI agents.",
+});
 
 export default function AboutPage() {
   return (

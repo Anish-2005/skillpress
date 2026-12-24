@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
+import { siteUrl } from "@/lib/site";
+import { StructuredData } from "@/components/structured-data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -12,15 +14,15 @@ export function generateStaticParams() {
   return guides.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const guide = guides.find((item) => item.slug === slug);
   if (!guide) notFound();
-  return {
+  return pageMetadata({
+    path: `/docs/${slug}`,
     title: guide.title,
     description: guide.description,
-    alternates: { canonical: `/docs/${slug}` },
-  };
+  });
 }
 
 export default async function GuidePage({ params }: Props) {
@@ -30,6 +32,13 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <div className="wrap docs-layout">
+      <StructuredData value={{
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Documentation", item: siteUrl("/docs") },
+          { "@type": "ListItem", position: 2, name: guide.title, item: siteUrl(`/docs/${slug}`) },
+        ],
+      }} />
       <DocumentMasthead
         marker={<Link href="/docs"><ArrowLeft size={15} aria-hidden="true" /> Documentation</Link>}
         title={guide.title}

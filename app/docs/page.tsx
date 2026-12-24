@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { guides } from "./content";
 import { DocumentMasthead } from "./masthead";
 import "./docs.css";
 
-export const metadata: Metadata = {
-  title: "Documentation",
-  description: "Choose, install, use, and contribute a Skillpress workflow.",
-  alternates: { canonical: "/docs" },
-};
+export const metadata = pageMetadata({
+  path: "/docs",
+  title: "AI Agent Skill Documentation",
+  description: "Learn how to choose, install, use, and contribute a downloadable Skillpress workflow.",
+});
 
 export default function DocumentationPage() {
   return (

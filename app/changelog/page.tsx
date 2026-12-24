@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { releases } from "./releases";
@@ -6,11 +6,11 @@ import { DocumentMasthead } from "../docs/masthead";
 import "../docs/docs.css";
 import "./changelog.css";
 
-export const metadata: Metadata = {
-  title: "Changelog",
-  description: "Collection updates from the Skillpress repository.",
-  alternates: { canonical: "/changelog" },
-};
+export const metadata = pageMetadata({
+  path: "/changelog",
+  title: "Skillpress Changelog",
+  description: "Track new AI agent skills and updates to the published Skillpress collection.",
+});
 
 export default function ChangelogPage() {
   return (
