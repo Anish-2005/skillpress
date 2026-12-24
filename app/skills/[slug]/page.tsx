@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, FileCode2 } from "lucide-react"
@@ -9,6 +8,8 @@ import { CopyButton } from "@/components/copy-button"
 import { fileAnchor, SkillMarkdown } from "@/components/skill-markdown"
 import { SkillDemo } from "@/components/skill-demo"
 import { StructuredData } from "@/components/structured-data"
+import { pageMetadata } from "@/lib/page-metadata"
+import { creator, siteUrl } from "@/lib/site"
 import "./detail.css"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -19,17 +20,57 @@ export function generateStaticParams() {
 
 export const dynamicParams = false
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+const skillSearchCopy: Record<string, { topic: string; description: string }> = {
+  inkframe: {
+    topic: "Video to Motion Comic Workflow",
+    description: "Turn supplied footage into a drawn motion comic. Download Inkframe’s workflow for matching shots, camera movement, acting, and lettering.",
+  },
+  pulsecut: {
+    topic: "Music Driven Animation Workflow",
+    description: "Plan and render a story reel around supplied music or timed lyrics. Explore a synthetic timing example and download the Pulsecut workflow.",
+  },
+  shipbrief: {
+    topic: "Product Specification and Handoff",
+    description: "Turn a product idea into a coding agent handoff with a runnable prototype, explicit UI states, and test fixtures. Download the Shipbrief skill.",
+  },
+  rewind: {
+    topic: "AI Agent Replay and Debugging",
+    description: "Replay recorded AI agent runs offline and locate the first divergence. Explore checkpoint examples and download Rewind’s debugging workflow.",
+  },
+  writeguard: {
+    topic: "AI Tool Approval and Recovery",
+    description: "Design approval flows for AI tools that write to external systems. Download Writeguard’s workflow for reviewer decisions, retries, and durable receipts.",
+  },
+  nightpress: {
+    topic: "Technical PDF and Diagram Design",
+    description: "Turn technical notes into an engineering playbook or PDF carousel. Download Nightpress for diagram design, editorial layout, and mobile readability.",
+  },
+  framebind: {
+    topic: "Portrait Composition Workflow",
+    description: "Compose portraits from supplied references. Download Framebind’s photographic workflow for lighting, perspective, identity, and print framing.",
+  },
+  launchrail: {
+    topic: "Software Release Workflow",
+    description: "Take an existing app from prototype to a tested release. Download Launchrail’s workflow for checking key journeys and preparing a deployment.",
+  },
+  stillform: {
+    topic: "Frontend Design and UI Refinement",
+    description: "Refine an existing frontend around its primary task. Download Stillform’s workflow for responsive layouts, accessible interactions, and visual review.",
+  },
+}
+
+export async function generateMetadata({ params }: Props) {
   const skill = getSkill((await params).slug)
   if (!skill) return {}
-  const url = `/skills/${skill.slug}`
-  return {
-    title: skill.name,
-    description: skill.description,
-    alternates: { canonical: url },
-    openGraph: { title: `${skill.name} · Skillpress`, description: skill.description, url, type: "article" },
-    twitter: { card: "summary_large_image", title: `${skill.name} · Skillpress`, description: skill.description },
-  }
+  const copy = skillSearchCopy[skill.slug]
+  const topic = copy?.topic ?? `${skill.category} Agent Skill`
+  return pageMetadata({
+    path: `/skills/${skill.slug}`,
+    title: `${skill.name} — ${topic}`,
+    description: copy?.description ?? skill.description,
+    article: true,
+    publishedTime: skill.releaseDate ?? undefined,
+  })
 }
 
 function Facts({ title, values }: { title: string; values: string[] }) {
@@ -56,13 +97,22 @@ export default async function SkillPage({ params }: Props) {
     : undefined
   return <div className="wrap skill-page">
     <StructuredData value={{
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Skills", item: siteUrl("/skills") },
+        { "@type": "ListItem", position: 2, name: skill.name, item: siteUrl(`/skills/${skill.slug}`) },
+      ],
+    }} />
+    <StructuredData value={{
       "@type": "CreativeWork",
       name: skill.name,
       description: skill.description,
       version: skill.version,
       genre: skill.category,
-      url: `https://skills.anishseth.in/skills/${skill.slug}`,
-      creator: { "@type": "Person", name: "Anish Seth", url: "https://anishseth.in" },
+      url: siteUrl(`/skills/${skill.slug}`),
+      datePublished: skill.releaseDate ?? undefined,
+      inLanguage: "en",
+      creator,
     }} />
     <div className="detail-running-head">
       <nav className="detail-crumb" aria-label="Breadcrumb"><Link href="/skills"><ArrowLeft size={15} aria-hidden="true" /> All skills</Link><span aria-hidden="true">/</span><span aria-current="page">{skill.name}</span></nav>
@@ -145,7 +195,14 @@ export default async function SkillPage({ params }: Props) {
           </div>
         </section>
         {related.length > 0 && <section className="detail-section" id="related"><h2>Related skills</h2>
-          <ul className="related-list">{related.map((other) => <li key={other.slug}><Link href={`/skills/${other.slug}`}><span><strong>{other.name}</strong><small>{other.category}</small></span><ArrowUpRight size={19} aria-hidden="true" /></Link></li>)}</ul>
+          <ul className="related-list">
+            {related.map((other) => <li key={other.slug}>
+              <Link href={`/skills/${other.slug}`}>
+                <span><strong>{other.name}</strong><small>{other.intro ?? other.description}</small></span>
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </Link>
+            </li>)}
+          </ul>
         </section>}
       </div>
     </div>

@@ -12,18 +12,20 @@
 .catalog-page { padding-block: clamp(3rem, 6vw, 6.25rem); }
 .catalog-page-header {
   display: grid;
-  justify-items: center;
-  gap: .8rem;
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 28rem);
+  align-items: end;
+  gap: 1.25rem 3rem;
+  padding-bottom: clamp(1.3rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
   margin-bottom: clamp(2rem,4vw,3.6rem);
 }
 .catalog-page-header h1 {
   font: 400 clamp(4.4rem,10vw,9rem)/.85 var(--editorial, Georgia, serif);
   letter-spacing: -.04em;
 }
-.catalog-page-aside { color: var(--muted); max-width: 43ch; }
-.catalog-page-aside p { font-size: clamp(1rem,1.25vw,1.08rem); line-height: 1.55; text-wrap: balance; }
-.catalog-page-aside .text-link { margin-top: .35rem; }
+.catalog-page-aside { color: var(--muted); }
+.catalog-page-aside p { max-width: 44ch; font-size: clamp(1rem,1.25vw,1.08rem); line-height: 1.55; text-wrap: pretty; }
+.catalog-page-aside .actions { margin-top: .9rem; gap: .4rem 1.1rem; }
 
 .catalog-toolbar, .catalog-controls, .catalog-filters {
   display: flex;
@@ -286,9 +288,8 @@ body:has(.site-search-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 640px) {
   .catalog-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .catalog-page-header { gap: .75rem; }
+  .catalog-page-header { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .catalog-page-aside { max-width: 35ch; }
-  .catalog-page-aside .text-link { margin-top: .15rem; }
   .catalog-toolbar { align-items: stretch; flex-direction: column; gap: 0; padding-inline: .45rem; }
   .gallery-art { padding: 7% 9%; aspect-ratio: 1 / 1.19; }
   .catalog-count { padding-block: .5rem .1rem; }
