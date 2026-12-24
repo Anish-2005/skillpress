@@ -37,6 +37,18 @@
   height: 100%;
 }
 
+.publication-cover__image {
+  position: absolute;
+  left: 6.4583%;
+  top: 28%;
+  width: 87.0833%;
+  height: 59.1667%;
+  object-fit: cover;
+  object-position: center bottom;
+  background: #eddbb9;
+  box-shadow: 0 0 0 .625cqw #eddbb9;
+}
+
 .publication-cover__register,
 .publication-cover__imprint {
   position: absolute;

@@ -34,9 +34,7 @@ function Plate({ slug }: { slug: string }) {
   switch (slug) {
     case "inkframe":
       return <>
-        <path d="M28 165h424v361H28z" fill="#eddbb9" />
         <path d="M28 165h424v361H28z" fill="none" stroke="#eddbb9" strokeWidth="4" />
-        <image href="/covers/inkframe.webp" x="31" y="168" width="418" height="355" preserveAspectRatio="xMidYMax slice" />
         <path d="M14 160v30m0 319v22m452-371v30m0 319v22M25 155h20m386 0h24M25 536h20m386 0h24" fill="none" stroke="#eddbb9" strokeOpacity=".6" />
         <path d="M31 517h55v6H31z" fill="#e6452c" />
       </>;
@@ -196,13 +194,15 @@ function Plate({ slug }: { slug: string }) {
   }
 }
 
-export function PublicationCover({ slug, name, category, version, index, className }: {
+export function PublicationCover({ slug, name, category, version, index, className, eager = false, imageSizes }: {
   slug: string;
   name: string;
   category: string;
   version: string;
   index: number;
   className?: string;
+  eager?: boolean;
+  imageSizes?: string;
 }) {
   const known = Object.hasOwn(editions, slug);
   const edition = known ? editions[slug as keyof typeof editions] : fallback;
@@ -220,6 +220,14 @@ export function PublicationCover({ slug, name, category, version, index, classNa
       className={`publication-cover publication-cover--${known ? slug : "default"}${className ? ` ${className}` : ""}`}
       style={style}
     >
+      {slug === "inkframe" && (
+        // Native srcset uses the pre-encoded local cover variants without an image optimizer request.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="publication-cover__image" src="/covers/inkframe-480.webp"
+          srcSet="/covers/inkframe-320.webp 320w, /covers/inkframe-480.webp 480w, /covers/inkframe.webp 720w"
+          sizes={imageSizes ?? "(max-width: 640px) 38vw, 250px"} alt=""
+          width={480} height={600} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
+      )}
       <svg className="publication-cover__plate" viewBox="0 0 480 600" fill="none" focusable="false">
         <Plate slug={slug} />
       </svg>

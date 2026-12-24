@@ -92,7 +92,7 @@ export function CoverDeck({ publications }: { publications: DeckPublication[] })
     <div className="cover-deck-stage" id={stage}>
       <span className="deck-folio" aria-hidden="true">{String(selected.index).padStart(2, "0")}</span>
       <div className="deck-book" key={selected.slug}>
-        <PublicationCover {...selected} />
+        <PublicationCover {...selected} eager imageSizes="(max-width: 600px) 26vw, (max-width: 1440px) 15vw, 211px" />
         <Link className="deck-target" href={`/skills/${selected.slug}`} aria-label={`Open ${selected.name}, publication ${selected.index}`} />
       </div>
     </div>
