@@ -10,6 +10,7 @@ import { PressMark } from "@/components/press-mark"
 import { MobileNav } from "@/components/mobile-nav"
 import { PressLinks } from "@/components/press-links"
 import { ThemeSwitch } from "@/components/theme-switch"
+import { creator, siteOrigin } from "@/lib/site"
 import "./globals.css"
 
 const archivo = localFont({
@@ -27,16 +28,12 @@ const instrument = localFont({
 })
 
 const repo = "https://github.com/Anish-2005/skillpress"
-const description = "An independent digital press for reusable AI agent skills, edited by Anish Seth."
 const bootTheme = "try{if(localStorage.getItem('skillpress-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}"
 export const metadata: Metadata = {
-  metadataBase: new URL("https://skills.anishseth.in"),
-  title: { default: "Skillpress — An independent digital press", template: "%s · Skillpress" },
-  description,
+  metadataBase: new URL(siteOrigin),
+  title: { default: "Skillpress", template: "%s · Skillpress" },
   applicationName: "Skillpress",
-  authors: [{ name: "Anish Seth", url: "https://anishseth.in" }],
-  openGraph: { siteName: "Skillpress", type: "website", description },
-  twitter: { card: "summary_large_image", description },
+  authors: [{ name: creator.name, url: creator.url }],
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

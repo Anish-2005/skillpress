@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowDown, ArrowRight, ArrowUpRight, Download } from "lucide-react"
 import { Catalog } from "@/components/catalog"
@@ -7,11 +6,14 @@ import { CoverDeck } from "@/components/cover-deck"
 import { PressAtmosphere } from "@/components/press-atmosphere"
 import { StructuredData } from "@/components/structured-data"
 import { getSkills } from "@/lib/skills.mjs"
-import { collectionDownload } from "@/lib/site"
+import { collectionDownload, creator, siteUrl } from "@/lib/site"
+import { pageMetadata } from "@/lib/page-metadata"
 import { comparePublications, publicationNumber } from "@/lib/publications"
 import "./press-home.css"
 
-export const metadata: Metadata = { alternates: { canonical: "/" } }
+const description = "Download reusable AI agent skills for software engineering, product design, photography, and creative production. Browse workflows, examples, and versioned skill files."
+
+export const metadata = pageMetadata({ path: "/", title: "Download AI Agent Skills", description })
 
 export default function Home() {
   const skills = getSkills().sort(comparePublications)
@@ -21,13 +23,23 @@ export default function Home() {
   }))
   return <>
     <StructuredData value={{
+      "@type": "WebSite",
+      "@id": siteUrl("/#website"),
+      url: siteUrl("/"),
+      name: "Skillpress",
+      description,
+      inLanguage: "en",
+      creator,
+    }} />
+    <StructuredData value={{
       "@type": "CollectionPage",
       name: "Skillpress",
-      url: "https://skills.anishseth.in",
-      creator: { "@type": "Person", name: "Anish Seth", url: "https://anishseth.in" },
+      url: siteUrl("/"),
+      isPartOf: { "@id": siteUrl("/#website") },
+      creator,
       mainEntity: { "@type": "ItemList", itemListElement: skills.map((skill, index) => ({
         "@type": "ListItem", position: index + 1, name: skill.name,
-        url: `https://skills.anishseth.in/skills/${skill.slug}`,
+        url: siteUrl(`/skills/${skill.slug}`),
       })) },
     }} />
     <section className="press-hero" aria-labelledby="press-title">
@@ -39,8 +51,8 @@ export default function Home() {
             <h1 id="press-title" className="press-masthead">Skillpress</h1>
           </div>
           <div className="press-lede">
-            <p>Reusable workflows for AI agents.</p>
-            <span>Engineering, design, and creative production. <span className="whitespace-nowrap">Curated by <a className="press-curator" href="https://anishseth.in">Anish Seth</a>.</span></span>
+            <p>Downloadable AI agent skills for real work.</p>
+            <span>Workflow instructions and supporting files for software engineering, design, and creative production. <span className="whitespace-nowrap">Curated by <a className="press-curator" href={creator.url}>{creator.name}</a>.</span></span>
             <div className="actions">
               <a className="button button-primary" href="#collection">Browse collection <ArrowDown size={15} aria-hidden="true" /></a>
               <Link className="press-use" href="/docs/getting-started">How to use <ArrowUpRight size={15} aria-hidden="true" /></Link>

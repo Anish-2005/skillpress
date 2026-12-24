@@ -6,8 +6,8 @@ export const contentType = "image/png";
 
 export default function Image() {
   return makeSocialImage({
-    label: "Independent digital press",
+    label: "Downloadable AI agent skills",
     title: "Skillpress",
-    summary: "The things I taught my agents to do.",
+    summary: "Reusable workflows for engineering, design, and creative production.",
   });
 }
