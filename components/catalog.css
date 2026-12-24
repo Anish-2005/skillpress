@@ -27,6 +27,27 @@
 .catalog-page-aside p { max-width: 44ch; font-size: clamp(1rem,1.25vw,1.08rem); line-height: 1.55; text-wrap: pretty; }
 .catalog-page-aside .actions { margin-top: .9rem; gap: .4rem 1.1rem; }
 
+.skill-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .65rem;
+  margin-bottom: 1rem;
+}
+.skill-topic-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding-inline: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .86rem;
+}
+.skill-topic-links a svg { color: var(--accent); flex: none; }
+.skill-topic-links a:is(:hover, :focus-visible) { background: var(--surface-2); border-color: var(--control); }
+
 .catalog-toolbar, .catalog-controls, .catalog-filters {
   display: flex;
   align-items: center;

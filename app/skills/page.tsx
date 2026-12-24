@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDownToLine, ArrowRight } from "lucide-react";
 import { Catalog } from "@/components/catalog";
+import { SkillTopicLinks } from "@/components/skill-topic-links";
 import { toCatalogSkill } from "@/components/catalog-data";
 import { getSkills } from "@/lib/skills.mjs";
 import { collectionDownload } from "@/lib/site";
@@ -30,6 +31,7 @@ export default function SkillsPage() {
           </div>
         </div>
       </header>
+      <SkillTopicLinks />
       <Catalog skills={skills} heading="h2" />
     </section>
   );

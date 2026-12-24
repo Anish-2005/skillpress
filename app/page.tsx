@@ -5,6 +5,7 @@ import { toCatalogSkill } from "@/components/catalog-data"
 import { CoverDeck } from "@/components/cover-deck"
 import { PressAtmosphere } from "@/components/press-atmosphere"
 import { StructuredData } from "@/components/structured-data"
+import { SkillTopicLinks } from "@/components/skill-topic-links"
 import { getSkills } from "@/lib/skills.mjs"
 import { collectionDownload, creator, siteUrl } from "@/lib/site"
 import { pageMetadata } from "@/lib/page-metadata"
@@ -68,6 +69,7 @@ export default function Home() {
           <h2 id="collection-title">Explore the archive</h2>
           {skills.length > 0 && <a className="button button-secondary" href={collectionDownload} download><Download size={17} aria-hidden="true" /> Download collection</a>}
         </div>
+        <SkillTopicLinks />
         <Catalog skills={skills.map(toCatalogSkill)} />
       </div>
     </section>

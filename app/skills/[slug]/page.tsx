@@ -10,6 +10,7 @@ import { SkillDemo } from "@/components/skill-demo"
 import { StructuredData } from "@/components/structured-data"
 import { pageMetadata } from "@/lib/page-metadata"
 import { creator, siteUrl } from "@/lib/site"
+import { skillTopicPath, skillTopics } from "@/lib/skill-topics"
 import "./detail.css"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -81,6 +82,8 @@ function Facts({ title, values }: { title: string; values: string[] }) {
 export default async function SkillPage({ params }: Props) {
   const skill = getSkill((await params).slug)
   if (!skill) notFound()
+  const topic = skillTopics.find(({ choices }) => choices.some(({ slug }) => slug === skill.slug))
+  const topicPath = topic ? skillTopicPath(topic.slug) : undefined
   const paths = skill.files.map(({ path }) => path)
   const raw = skill.files.find(({ path }) => path === "SKILL.md")?.content ?? skill.markdown
   const archive = skill.downloadUrl?.split("/").pop()
@@ -100,7 +103,8 @@ export default async function SkillPage({ params }: Props) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Skills", item: siteUrl("/skills") },
-        { "@type": "ListItem", position: 2, name: skill.name, item: siteUrl(`/skills/${skill.slug}`) },
+        ...(topic && topicPath ? [{ "@type": "ListItem", position: 2, name: topic.label, item: siteUrl(topicPath) }] : []),
+        { "@type": "ListItem", position: topic ? 3 : 2, name: skill.name, item: siteUrl(`/skills/${skill.slug}`) },
       ],
     }} />
     <StructuredData value={{
@@ -115,7 +119,11 @@ export default async function SkillPage({ params }: Props) {
       creator,
     }} />
     <div className="detail-running-head">
-      <nav className="detail-crumb" aria-label="Breadcrumb"><Link href="/skills"><ArrowLeft size={15} aria-hidden="true" /> All skills</Link><span aria-hidden="true">/</span><span aria-current="page">{skill.name}</span></nav>
+      <nav className="detail-crumb" aria-label="Breadcrumb">
+        <Link href="/skills"><ArrowLeft size={15} aria-hidden="true" /> All skills</Link>
+        {topic && topicPath && <><span aria-hidden="true">/</span><Link href={topicPath}>{topic.label}</Link></>}
+        <span aria-hidden="true">/</span><span aria-current="page">{skill.name}</span>
+      </nav>
       <span className="detail-issue">Publication {String(issue).padStart(2, "0")}</span>
     </div>
     <header className="detail-hero">
